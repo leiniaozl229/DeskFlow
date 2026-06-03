@@ -32,7 +32,7 @@ const value = computed(() => {
 .swatch-chip {
   height: 56px;
   border-radius: var(--radius-md);
-  box-shadow: inset 0 0 0 1px rgba(27, 35, 51, 0.05);
+  box-shadow: inset 0 0 0 1px var(--divider);
 }
 .swatch-chip.bordered {
   box-shadow: inset 0 0 0 1px var(--border);

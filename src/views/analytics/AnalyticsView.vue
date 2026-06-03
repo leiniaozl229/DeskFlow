@@ -105,7 +105,7 @@ const funnelOption = computed(() => {
         bottom: 10,
         minSize: '34%',
         gap: 3,
-        label: { color: '#fff', fontWeight: 600, fontSize: 12 },
+        label: { color: cssVar('--text-inverse'), fontWeight: 600, fontSize: 12 },
         data: [
           { value: 1156, name: '新建', itemStyle: { color: cssVar('--chart-seq-5') } },
           { value: 1042, name: '响应', itemStyle: { color: cssVar('--chart-seq-4') } },

@@ -142,12 +142,12 @@ function go(name: string) {
   height: 34px;
   border-radius: 10px;
   flex-shrink: 0;
-  background: linear-gradient(135deg, var(--color-primary), #6e93f8);
+  background: var(--gradient-brand);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
-  box-shadow: 0 4px 10px rgba(59, 108, 246, 0.3);
+  color: var(--text-inverse);
+  box-shadow: var(--brand-glow);
 }
 .brand-name {
   font: var(--fw-extrabold) 18px / 1 var(--font-sans);
@@ -205,7 +205,7 @@ function go(name: string) {
   padding: 0 6px;
   border-radius: 999px;
   background: var(--color-danger);
-  color: #fff;
+  color: var(--text-inverse);
   font: var(--fw-bold) 11px / 19px var(--font-num);
   text-align: center;
 }

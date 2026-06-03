@@ -1,44 +1,57 @@
 /* ============================================================
    DeskFlow — Design Tokens
-   直接对接 deskflow-design-system/colors_and_type.css
+   直接对接 deskflow-design-system/colors_and_type.css（值与注释保持同步）。
+   Foundation tokens: color (light + dark), type, spacing, radius, shadow, chart palette.
    所有视觉值以此为唯一来源；组件只引用 var(--...)，禁止硬编码。
    改设计稿主色等，只改此文件，Element Plus 与自定义组件同步生效。
    ============================================================ */
 
-/* ---------- 1. FONT FAMILIES — macOS system-native stack ---------- */
+/* ----------------------------------------------------------
+   1. FONT FAMILIES — macOS system-native stack
+   San Francisco (拉丁/数字) + PingFang SC (中文)。
+   不加载 webfont；离开 Mac 自动优雅降级。
+   ---------------------------------------------------------- */
 :root {
   --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro SC',
     'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+  /* 数字 / 指标：同字体栈，等宽数字（经 feature-settings 开启） */
   --font-num: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC',
     'Helvetica Neue', system-ui, sans-serif;
   --num-feat: 'tnum' 1, 'lnum' 1;
 }
 
-/* ---------- 2. TYPE SCALE ---------- */
+/* ----------------------------------------------------------
+   2. TYPE SCALE  (字号 / 字重 / 行高)
+   ---------------------------------------------------------- */
 :root {
-  --fs-caption: 12px;
-  --fs-secondary: 13px;
-  --fs-body: 14px;
-  --fs-body-lg: 16px;
-  --fs-h4: 18px;
-  --fs-h3: 20px;
-  --fs-h2: 24px;
-  --fs-h1: 30px;
-  --fs-metric: 32px;
-  --fs-metric-lg: 40px;
+  /* 字号 */
+  --fs-caption: 12px;   /* 占位 / 辅助说明 */
+  --fs-secondary: 13px; /* 次要文字 */
+  --fs-body: 14px;      /* 正文（B端默认） */
+  --fs-body-lg: 16px;   /* 正文加强 */
+  --fs-h4: 18px;        /* 标题 4 / 卡片标题 */
+  --fs-h3: 20px;        /* 标题 3 */
+  --fs-h2: 24px;        /* 标题 2 / 页面标题 */
+  --fs-h1: 30px;        /* 标题 1 */
+  --fs-metric: 32px;    /* 数字指标 */
+  --fs-metric-lg: 40px; /* 大数字指标 */
 
+  /* 字重 */
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
   --fw-bold: 700;
   --fw-extrabold: 800;
 
-  --lh-tight: 1.25;
-  --lh-snug: 1.4;
-  --lh-normal: 1.6;
+  /* 行高 */
+  --lh-tight: 1.25;   /* 标题 / 指标 */
+  --lh-snug: 1.4;     /* 子标题 */
+  --lh-normal: 1.6;   /* 正文 */
 }
 
-/* ---------- 3. SPACING (8pt grid) ---------- */
+/* ----------------------------------------------------------
+   3. SPACING  (8pt 栅格)
+   ---------------------------------------------------------- */
 :root {
   --space-1: 4px;
   --space-2: 8px;
@@ -52,42 +65,66 @@
   --space-16: 64px;
 }
 
-/* ---------- 4. RADIUS ---------- */
+/* ----------------------------------------------------------
+   4. RADIUS  (偏圆润)
+   ---------------------------------------------------------- */
 :root {
   --radius-xs: 6px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-  --radius-pill: 999px;
+  --radius-sm: 8px;     /* 小：标签 / 输入框内元素 */
+  --radius-md: 12px;    /* 中：按钮 / 输入框 / 下拉 */
+  --radius-lg: 16px;    /* 大：卡片 */
+  --radius-xl: 20px;    /* 超大：弹层 / 大卡片 */
+  --radius-pill: 999px; /* 胶囊：状态标签 / 头像 */
 }
 
-/* ---------- 5. SHADOW / ELEVATION ---------- */
+/* ----------------------------------------------------------
+   5. SHADOW / ELEVATION
+   柔和阴影区分层级，不用粗描边
+   ---------------------------------------------------------- */
 :root {
-  --shadow-card: 0 1px 2px rgba(27, 35, 51, 0.04), 0 4px 16px rgba(27, 35, 51, 0.06);
-  --shadow-hover: 0 2px 6px rgba(27, 35, 51, 0.06), 0 12px 28px rgba(27, 35, 51, 0.1);
-  --shadow-popover: 0 4px 12px rgba(27, 35, 51, 0.08), 0 16px 40px rgba(27, 35, 51, 0.14);
-  --shadow-focus: 0 0 0 3px rgba(59, 108, 246, 0.18);
+  --shadow-card: 0 1px 2px rgba(27, 35, 51, 0.04), 0 4px 16px rgba(27, 35, 51, 0.06);    /* 静止卡片 */
+  --shadow-hover: 0 2px 6px rgba(27, 35, 51, 0.06), 0 12px 28px rgba(27, 35, 51, 0.1);   /* 抬起 / 可交互 */
+  --shadow-popover: 0 4px 12px rgba(27, 35, 51, 0.08), 0 16px 40px rgba(27, 35, 51, 0.14); /* 菜单 / 弹层 */
+  --shadow-focus: 0 0 0 3px rgba(59, 108, 246, 0.18); /* focus ring */
+
+  /* —— 品牌装饰（本项目扩展，源 console.css 中为字面量，此处收口）——
+     渐变 / 光晕跨主题保持品牌一致，避免在组件里硬编码颜色。 */
+  --gradient-brand: linear-gradient(135deg, var(--color-primary), #6e93f8); /* 侧栏 logo */
+  --gradient-ai: linear-gradient(135deg, #8a6cf6, #5b83f8);                 /* AI 徽标 */
+  --brand-glow: 0 4px 10px rgba(59, 108, 246, 0.3);                         /* logo 蓝色光晕 */
 }
 
 /* ============================================================
-   6. COLOR — LIGHT (default)
+   6. COLOR — LIGHT (默认)
    ============================================================ */
 :root {
+  /* -- Primary 主色 -- */
   --color-primary: #3b6cf6;
   --color-primary-hover: #2e5ae0;
   --color-primary-active: #2349c2;
-  --color-primary-bg: #ebf1fe;
+  --color-primary-bg: #ebf1fe;        /* 浅色背景态 */
 
+  /* -- Functional 功能色（base / hover / active / 浅底，与 primary 对称）--
+     hover/active 为加深档，用于桥接 Element 的 light-3 与 dark-2，
+     使 ElMessage / el-tag / el-button 的功能态使用本设计系统的色相。 */
   --color-success: #18a05c;
+  --color-success-hover: #158a4f;
+  --color-success-active: #11703f;
   --color-success-bg: #e5f6ed;
   --color-warning: #f09a1a;
+  --color-warning-hover: #d9880f;
+  --color-warning-active: #bc7408;
   --color-warning-bg: #fef3e0;
   --color-danger: #e84a3f;
+  --color-danger-hover: #d43a30;
+  --color-danger-active: #b72e25;
   --color-danger-bg: #fdeae8;
   --color-info: #1b9cd8;
+  --color-info-hover: #1587bd;
+  --color-info-active: #0f6e9b;
   --color-info-bg: #e3f3fb;
 
+  /* -- Neutral 中性灰阶（6+ 级）-- */
   --gray-50: #f8f9fb;
   --gray-100: #f1f3f7;
   --gray-200: #e4e7ec;
@@ -99,31 +136,34 @@
   --gray-800: #232a38;
   --gray-900: #1b2333;
 
-  --text-primary: #1b2333;
-  --text-secondary: #5a6478;
-  --text-placeholder: #9aa3b2;
-  --text-disabled: #c2c8d2;
-  --text-inverse: #ffffff;
+  /* -- Text 文字 -- */
+  --text-primary: #1b2333;     /* 主文字 */
+  --text-secondary: #5a6478;   /* 次要文字 */
+  --text-placeholder: #9aa3b2; /* 占位 */
+  --text-disabled: #c2c8d2;    /* 禁用 */
+  --text-inverse: #ffffff;     /* 反白（主色背景上） */
 
-  --border: #e4e7ec;
-  --border-strong: #d2d7e0;
-  --divider: #eef0f4;
-  --bg-page: #f5f6fa;
-  --bg-card: #ffffff;
-  --bg-subtle: #f1f3f7;
-  --bg-overlay: rgba(27, 35, 51, 0.45);
+  /* -- Surface / structural 表面与结构 -- */
+  --border: #e4e7ec;           /* 边框 */
+  --border-strong: #d2d7e0;    /* 强调边框 / 输入聚焦前 */
+  --border-hover: #9aa3b2;     /* 输入/选择/次按钮 hover 边框（= gray-400 语义化）*/
+  --divider: #eef0f4;          /* 分割线 */
+  --bg-page: #f5f6fa;          /* 页面背景 */
+  --bg-card: #ffffff;          /* 卡片背景 */
+  --bg-subtle: #f1f3f7;        /* 次级填充 / hover */
+  --bg-overlay: rgba(27, 35, 51, 0.45); /* 遮罩 */
 
-  /* CHART: categorical */
-  --chart-1: #3b6cf6;
-  --chart-2: #18b89c;
-  --chart-3: #f5a524;
-  --chart-4: #8a6cf6;
-  --chart-5: #f0685a;
-  --chart-6: #2ba6e0;
-  --chart-7: #5fbf6a;
-  --chart-8: #ec6fa8;
+  /* ---- CHART: categorical 分类色 (chart-1 ~ chart-8) ---- */
+  --chart-1: #3b6cf6; /* 蓝 */
+  --chart-2: #18b89c; /* 青绿 */
+  --chart-3: #f5a524; /* 琥珀 */
+  --chart-4: #8a6cf6; /* 紫 */
+  --chart-5: #f0685a; /* 珊瑚红 */
+  --chart-6: #2ba6e0; /* 天蓝 */
+  --chart-7: #5fbf6a; /* 草绿 */
+  --chart-8: #ec6fa8; /* 粉 */
 
-  /* CHART: sequential */
+  /* ---- CHART: sequential 单色相 浅→深（基于主色）---- */
   --chart-seq-1: #ebf1fe;
   --chart-seq-2: #c5d7fc;
   --chart-seq-3: #9cb8fa;
@@ -131,44 +171,56 @@
   --chart-seq-5: #3b6cf6;
   --chart-seq-6: #2349c2;
 
-  /* CHART: semantic */
-  --chart-good: #18a05c;
-  --chart-warn: #f09a1a;
-  --chart-bad: #e84a3f;
+  /* ---- CHART: semantic 语义（与功能色一致）---- */
+  --chart-good: #18a05c;  /* 好 / 达标 */
+  --chart-warn: #f09a1a;  /* 警示 / 临近超时 */
+  --chart-bad: #e84a3f;   /* 超标 / 异常 */
 
-  /* CHART: channel (locked) */
-  --chart-channel-online: #3b6cf6;
-  --chart-channel-email: #18b89c;
-  --chart-channel-phone: #f5a524;
+  /* ---- CHART: channel 渠道（固定维度锁定配色）---- */
+  --chart-channel-online: #3b6cf6; /* 在线 */
+  --chart-channel-email: #18b89c;  /* 邮件 */
+  --chart-channel-phone: #f5a524;  /* 电话 */
 
-  /* CHART: auxiliary */
-  --chart-axis: #d2d7e0;
-  --chart-grid: #eef0f4;
-  --chart-tick: #9aa3b2;
-  --chart-legend: #5a6478;
+  /* ---- CHART: auxiliary 辅助（弱化，不抢数据）---- */
+  --chart-axis: #d2d7e0;      /* 坐标轴线 */
+  --chart-grid: #eef0f4;      /* 网格线 */
+  --chart-tick: #9aa3b2;      /* 刻度文字 */
+  --chart-legend: #5a6478;    /* 图例文字 */
   --chart-tooltip-bg: #ffffff;
   --chart-tooltip-text: #1b2333;
   --chart-tooltip-border: #e4e7ec;
 }
 
 /* ============================================================
-   7. COLOR — DARK
+   7. COLOR — DARK  (data-theme="dark")
+   一一对应浅色 token；组件无需改动即可翻主题。
    ============================================================ */
 [data-theme='dark'] {
+  /* -- Primary 主色 -- */
   --color-primary: #5b83f8;
   --color-primary-hover: #739afb;
   --color-primary-active: #4a6fe8;
   --color-primary-bg: #1c2746;
 
+  /* -- Functional 功能色（深色：hover 提亮 / active 略深，对应 primary-dark）-- */
   --color-success: #2bc281;
+  --color-success-hover: #4fd198;
+  --color-success-active: #23a86e;
   --color-success-bg: #13301f;
   --color-warning: #f3b13e;
+  --color-warning-hover: #f7c268;
+  --color-warning-active: #d9992f;
   --color-warning-bg: #3a2b12;
   --color-danger: #f0685a;
+  --color-danger-hover: #f4847b;
+  --color-danger-active: #d5544a;
   --color-danger-bg: #3a1e1b;
   --color-info: #3bb6ec;
+  --color-info-hover: #5fc5f0;
+  --color-info-active: #2e9ccf;
   --color-info-bg: #11303e;
 
+  /* -- Neutral 中性灰阶（反向）-- */
   --gray-50: #161c28;
   --gray-100: #1c2332;
   --gray-200: #2a3346;
@@ -180,20 +232,24 @@
   --gray-800: #dde2eb;
   --gray-900: #edeff4;
 
+  /* -- Text 文字 -- */
   --text-primary: #e8ebf2;
   --text-secondary: #9aa3b5;
   --text-placeholder: #6b7488;
   --text-disabled: #4a5263;
   --text-inverse: #ffffff;
 
+  /* -- Surface / structural 表面与结构 -- */
   --border: #2a3346;
   --border-strong: #3a455c;
+  --border-hover: #6b7488;     /* hover 边框（= gray-400）*/
   --divider: #232b3b;
   --bg-page: #0f1420;
   --bg-card: #181e2c;
   --bg-subtle: #1f2738;
   --bg-overlay: rgba(0, 0, 0, 0.6);
 
+  /* ---- CHART: categorical 分类色（深色版本，略提亮以在深底上清晰）---- */
   --chart-1: #5b83f8;
   --chart-2: #2bc9ac;
   --chart-3: #f5b13e;
@@ -203,6 +259,7 @@
   --chart-7: #6fcf7a;
   --chart-8: #f083b8;
 
+  /* ---- CHART: sequential 单色相 ---- */
   --chart-seq-1: #1c2746;
   --chart-seq-2: #294079;
   --chart-seq-3: #3a5bae;
@@ -210,14 +267,17 @@
   --chart-seq-5: #5b83f8;
   --chart-seq-6: #88a6fb;
 
+  /* ---- CHART: semantic 语义 ---- */
   --chart-good: #2bc281;
   --chart-warn: #f3b13e;
   --chart-bad: #f0685a;
 
+  /* ---- CHART: channel 渠道 ---- */
   --chart-channel-online: #5b83f8;
   --chart-channel-email: #2bc9ac;
   --chart-channel-phone: #f5b13e;
 
+  /* ---- CHART: auxiliary 辅助 ---- */
   --chart-axis: #3a455c;
   --chart-grid: #232b3b;
   --chart-tick: #6b7488;
@@ -226,6 +286,7 @@
   --chart-tooltip-text: #e8ebf2;
   --chart-tooltip-border: #2a3346;
 
+  /* elevation: 更深、低不透明度更友好 */
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.36);
   --shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.36), 0 12px 28px rgba(0, 0, 0, 0.46);
   --shadow-popover: 0 4px 12px rgba(0, 0, 0, 0.4), 0 16px 40px rgba(0, 0, 0, 0.55);
@@ -233,7 +294,7 @@
 }
 
 /* ============================================================
-   8. SEMANTIC TYPE CLASSES (apply directly)
+   8. SEMANTIC TYPE CLASSES  (直接套用)
    ============================================================ */
 .ds-h1 { font: var(--fw-extrabold) var(--fs-h1) / var(--lh-tight) var(--font-sans); color: var(--text-primary); letter-spacing: -0.01em; }
 .ds-h2 { font: var(--fw-bold) var(--fs-h2) / var(--lh-tight) var(--font-sans); color: var(--text-primary); letter-spacing: -0.01em; }
