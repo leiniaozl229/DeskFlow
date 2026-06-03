@@ -1,0 +1,30 @@
+<!-- @dsCard group="Colors" -->
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:20px;background:var(--bg-page);font-family:var(--font-sans)}
+  h4{margin:0 0 8px;font-size:12px;color:var(--text-secondary);font-weight:600}
+  .seq{display:flex;border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-card);margin-bottom:16px}
+  .seq .c{flex:1;height:40px;display:flex;align-items:center;justify-content:center;font-size:10px;font-family:var(--font-num);font-weight:600}
+  .row{display:flex;gap:12px}
+  .blk{flex:1;display:flex;align-items:center;gap:9px;background:var(--bg-card);border-radius:var(--radius-md);padding:10px 12px;box-shadow:var(--shadow-card)}
+  .dot{width:18px;height:18px;border-radius:6px;flex-shrink:0}
+  .bn{font-size:12px;font-weight:700;color:var(--text-primary)}
+  .bu{font-size:11px;color:var(--text-placeholder)}
+</style></head><body>
+<h4>顺序色板 sequential — 单色相 浅→深（热力 / 单指标程度）</h4>
+<div class="seq">
+  <div class="c" style="background:var(--chart-seq-1);color:#3B6CF6">seq-1</div>
+  <div class="c" style="background:var(--chart-seq-2);color:#2349C2">seq-2</div>
+  <div class="c" style="background:var(--chart-seq-3);color:#fff">seq-3</div>
+  <div class="c" style="background:var(--chart-seq-4);color:#fff">seq-4</div>
+  <div class="c" style="background:var(--chart-seq-5);color:#fff">seq-5</div>
+  <div class="c" style="background:var(--chart-seq-6);color:#fff">seq-6</div>
+</div>
+<h4>语义色 semantic（与功能色一致）</h4>
+<div class="row">
+  <div class="blk"><div class="dot" style="background:var(--chart-good)"></div><div><div class="bn">chart-good</div><div class="bu">好 / 达标</div></div></div>
+  <div class="blk"><div class="dot" style="background:var(--chart-warn)"></div><div><div class="bn">chart-warn</div><div class="bu">警示 / 临近超时</div></div></div>
+  <div class="blk"><div class="dot" style="background:var(--chart-bad)"></div><div><div class="bn">chart-bad</div><div class="bu">超标 / 异常</div></div></div>
+</div>
+</body></html>

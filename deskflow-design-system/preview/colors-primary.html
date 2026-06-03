@@ -1,0 +1,21 @@
+<!-- @dsCard group="Colors" -->
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components.css">
+<style>
+  body{margin:0;padding:20px;background:var(--bg-page);font-family:var(--font-sans)}
+  .row{display:flex;gap:14px}
+  .sw{flex:1;border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-card);background:var(--bg-card)}
+  .chip{height:64px}
+  .meta{padding:10px 12px}
+  .nm{font-size:13px;font-weight:700;color:var(--text-primary)}
+  .hex{font-size:12px;color:var(--text-secondary);font-family:var(--font-num);margin-top:2px}
+  .use{font-size:11px;color:var(--text-placeholder);margin-top:3px}
+</style></head><body>
+<div class="row">
+  <div class="sw"><div class="chip" style="background:var(--color-primary)"></div><div class="meta"><div class="nm">primary</div><div class="hex">#3B6CF6</div><div class="use">主操作 / 激活态</div></div></div>
+  <div class="sw"><div class="chip" style="background:var(--color-primary-hover)"></div><div class="meta"><div class="nm">primary-hover</div><div class="hex">#2E5AE0</div><div class="use">悬停加深</div></div></div>
+  <div class="sw"><div class="chip" style="background:var(--color-primary-active)"></div><div class="meta"><div class="nm">primary-active</div><div class="hex">#2349C2</div><div class="use">按下</div></div></div>
+  <div class="sw"><div class="chip" style="background:var(--color-primary-bg);border-bottom:1px solid var(--border)"></div><div class="meta"><div class="nm">primary-bg</div><div class="hex">#EBF1FE</div><div class="use">浅色背景态</div></div></div>
+</div>
+</body></html>

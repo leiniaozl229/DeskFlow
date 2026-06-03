@@ -1,0 +1,31 @@
+<!-- @dsCard group="Colors" -->
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:20px;background:var(--bg-page);font-family:var(--font-sans)}
+  h4{margin:0 0 10px;font-size:12px;color:var(--text-secondary);font-weight:600}
+  .row{display:flex;gap:12px;margin-bottom:16px}
+  .blk{flex:1;display:flex;align-items:center;gap:9px;background:var(--bg-card);border-radius:var(--radius-md);padding:11px 13px;box-shadow:var(--shadow-card)}
+  .dot{width:16px;height:16px;border-radius:50%;flex-shrink:0}
+  .bn{font-size:12px;font-weight:700;color:var(--text-primary)}
+  .bu{font-size:11px;color:var(--text-placeholder);font-family:var(--font-num)}
+  .aux{display:flex;gap:8px;flex-wrap:wrap}
+  .a{display:flex;align-items:center;gap:7px;background:var(--bg-card);border-radius:var(--radius-sm);padding:7px 11px;box-shadow:var(--shadow-card);font-size:11px;color:var(--text-secondary);font-weight:600}
+  .a i{width:22px;height:3px;border-radius:2px;display:inline-block}
+  .a .sq{width:13px;height:13px;border-radius:3px;display:inline-block}
+</style></head><body>
+<h4>渠道占比 channel（固定维度锁定配色）</h4>
+<div class="row">
+  <div class="blk"><div class="dot" style="background:var(--chart-channel-online)"></div><div><div class="bn">在线 online</div><div class="bu">#3B6CF6</div></div></div>
+  <div class="blk"><div class="dot" style="background:var(--chart-channel-email)"></div><div><div class="bn">邮件 email</div><div class="bu">#18B89C</div></div></div>
+  <div class="blk"><div class="dot" style="background:var(--chart-channel-phone)"></div><div><div class="bn">电话 phone</div><div class="bu">#F5A524</div></div></div>
+</div>
+<h4>辅助元素 auxiliary（弱化，不抢数据）</h4>
+<div class="aux">
+  <div class="a"><i style="background:var(--chart-axis)"></i>axis 坐标轴</div>
+  <div class="a"><i style="background:var(--chart-grid)"></i>grid 网格</div>
+  <div class="a"><span class="sq" style="background:var(--chart-tick)"></span>tick 刻度</div>
+  <div class="a"><span class="sq" style="background:var(--chart-legend)"></span>legend 图例</div>
+  <div class="a"><span class="sq" style="background:var(--chart-tooltip-bg);border:1px solid var(--border)"></span>tooltip-bg</div>
+</div>
+</body></html>

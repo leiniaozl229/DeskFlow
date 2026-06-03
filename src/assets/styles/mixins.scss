@@ -1,0 +1,110 @@
+// ============================================================
+// DeskFlow — SCSS mixins / 工具 (建议清单 item 4)
+// 把高频「组合方式」封装成统一词汇，比单纯 token 更能保证一致。
+// 用法： @use '@/assets/styles/mixins' as mx;  .x { @include mx.card; }
+// ============================================================
+
+// ---- 表面：标准卡片（白底 / 16px 圆角 / 软阴影 / 无边框 / 24 内边距）----
+@mixin card($pad: var(--space-6)) {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  border: 1px solid transparent;
+  padding: $pad;
+}
+
+// 可交互卡片：hover 抬起
+@mixin card-hover {
+  transition: box-shadow 0.18s ease, transform 0.18s ease;
+  &:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+  }
+}
+
+// ---- 排版 ----
+@mixin title($size: var(--fs-h4), $weight: var(--fw-semibold)) {
+  font: $weight #{$size} / var(--lh-snug) var(--font-sans);
+  color: var(--text-primary);
+}
+
+@mixin metric {
+  font: var(--fw-extrabold) var(--fs-metric) / var(--lh-tight) var(--font-num);
+  font-feature-settings: var(--num-feat);
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+@mixin num {
+  font-family: var(--font-num);
+  font-feature-settings: var(--num-feat);
+}
+
+// 单行省略 / 多行省略
+@mixin ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@mixin line-clamp($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// ---- 布局 ----
+@mixin flex($align: center, $justify: flex-start, $gap: 0) {
+  display: flex;
+  align-items: $align;
+  justify-content: $justify;
+  @if $gap != 0 {
+    gap: $gap;
+  }
+}
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// ---- 交互态 ----
+@mixin focus-ring {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+@mixin press {
+  transition: transform 0.06s ease;
+  &:active {
+    transform: translateY(0.5px) scale(0.99);
+  }
+}
+
+// 细滚动条
+@mixin scroll-thin {
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--gray-300);
+    border-radius: 8px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+// 尊重「减少动态效果」偏好
+@mixin reduce-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

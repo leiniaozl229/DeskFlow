@@ -1,0 +1,22 @@
+<!-- @dsCard group="Components" -->
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components.css">
+<style>body{margin:0;padding:22px;background:var(--bg-card)}
+  .grp{display:flex;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+  .lbl{font-size:11px;color:var(--text-placeholder);width:64px}
+</style></head><body>
+  <div class="grp"><span class="lbl">主/次/文字</span>
+    <button class="btn btn-primary">新建工单</button>
+    <button class="btn btn-secondary">导出</button>
+    <button class="btn btn-text">查看全部</button>
+    <button class="btn btn-danger">关闭工单</button>
+    <button class="btn btn-primary" disabled>禁用</button>
+  </div>
+  <div class="grp"><span class="lbl">尺寸</span>
+    <button class="btn btn-primary btn-lg">大 Large</button>
+    <button class="btn btn-primary">默认</button>
+    <button class="btn btn-primary btn-sm">小 Small</button>
+    <button class="btn btn-secondary btn-icon" aria-label="more">···</button>
+  </div>
+</body></html>

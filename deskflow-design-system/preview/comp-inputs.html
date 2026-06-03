@@ -1,0 +1,20 @@
+<!-- @dsCard group="Components" -->
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components.css">
+<style>body{margin:0;padding:22px;background:var(--bg-card)}
+  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:end}
+</style></head><body>
+<div class="grid">
+  <div><label class="field-label">工单标题</label><input class="input" placeholder="请输入标题"></div>
+  <div><label class="field-label">聚焦态</label><input class="input" value="退款申请处理" style="border-color:var(--color-primary);box-shadow:var(--shadow-focus)"></div>
+  <div><label class="field-label">优先级</label><div class="select-trigger is-open"><span>高</span><span class="chevron">⌄</span></div></div>
+  <div><label class="field-label">禁用</label><input class="input" placeholder="不可编辑" disabled></div>
+  <div><label class="field-label">搜索</label><div class="input" style="gap:8px"><span class="input-affix">⌕</span><span style="color:var(--text-placeholder)">搜索工单号、客户</span></div></div>
+  <div class="select-menu" style="align-self:start">
+    <div class="select-option is-selected">高</div>
+    <div class="select-option">中</div>
+    <div class="select-option">低</div>
+  </div>
+</div>
+</body></html>

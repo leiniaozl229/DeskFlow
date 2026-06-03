@@ -1,0 +1,21 @@
+<!-- @dsCard group="Colors" -->
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components.css">
+<style>
+  body{margin:0;padding:20px;background:var(--bg-page);font-family:var(--font-sans)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .sw{border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-card);background:var(--bg-card)}
+  .pair{display:flex;height:56px}
+  .solid{flex:1.4}.light{flex:1}
+  .meta{padding:9px 11px}
+  .nm{font-size:13px;font-weight:700;color:var(--text-primary)}
+  .hex{font-size:11px;color:var(--text-secondary);font-family:var(--font-num);margin-top:2px}
+</style></head><body>
+<div class="grid">
+  <div class="sw"><div class="pair"><div class="solid" style="background:var(--color-success)"></div><div class="light" style="background:var(--color-success-bg)"></div></div><div class="meta"><div class="nm">success</div><div class="hex">#18A05C · bg #E5F6ED</div></div></div>
+  <div class="sw"><div class="pair"><div class="solid" style="background:var(--color-warning)"></div><div class="light" style="background:var(--color-warning-bg)"></div></div><div class="meta"><div class="nm">warning</div><div class="hex">#F09A1A · bg #FEF3E0</div></div></div>
+  <div class="sw"><div class="pair"><div class="solid" style="background:var(--color-danger)"></div><div class="light" style="background:var(--color-danger-bg)"></div></div><div class="meta"><div class="nm">danger</div><div class="hex">#E84A3F · bg #FDEAE8</div></div></div>
+  <div class="sw"><div class="pair"><div class="solid" style="background:var(--color-info)"></div><div class="light" style="background:var(--color-info-bg)"></div></div><div class="meta"><div class="nm">info</div><div class="hex">#1B9CD8 · bg #E3F3FB</div></div></div>
+</div>
+</body></html>

@@ -1,0 +1,38 @@
+/* ============================================================
+   全局样式入口
+   顺序：tokens(定义变量) → element(映射 --el-*) → base(组件类)
+   在 main.ts 中于 element-plus/dist/index.css 之后引入。
+   ============================================================ */
+@use './tokens.scss';
+@use './element.scss';
+@use './base.scss';
+
+/* 全局过渡：尊重「减少动态」偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* 路由切换淡入 */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.16s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* 抽屉 body 去内边距（详情自带内部留白） */
+.detail-drawer .el-drawer__body {
+  padding: 0;
+  background: var(--bg-page);
+}
+.detail-drawer .el-drawer__header {
+  display: none;
+}

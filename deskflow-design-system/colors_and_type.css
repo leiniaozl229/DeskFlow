@@ -1,0 +1,281 @@
+/* ============================================================
+   DeskFlow — 智能客服工单中台 Design System
+   Foundation tokens: color (light + dark), type, spacing,
+   radius, shadow, chart palette.
+   All values are exposed as CSS custom properties.
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   1. FONT FAMILIES  —  macOS system-native stack
+   San Francisco (Latin/numbers) + PingFang SC (Chinese).
+   No webfont loaded; falls back gracefully off-Mac.
+   ---------------------------------------------------------- */
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro SC",
+    "PingFang SC", "Helvetica Neue", "Microsoft YaHei", "Segoe UI", sans-serif;
+  /* Numbers / metrics: same stack, tabular figures (set via feature-settings) */
+  --font-num: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC",
+    "Helvetica Neue", system-ui, sans-serif;
+  --num-feat: "tnum" 1, "lnum" 1;
+}
+
+/* ----------------------------------------------------------
+   2. TYPE SCALE  (size / weight / line-height)
+   ---------------------------------------------------------- */
+:root {
+  /* font sizes */
+  --fs-caption: 12px;   /* 占位 / 辅助说明 */
+  --fs-secondary: 13px; /* 次要文字 */
+  --fs-body: 14px;      /* 正文（B端默认） */
+  --fs-body-lg: 16px;   /* 正文加强 */
+  --fs-h4: 18px;        /* 标题 4 / 卡片标题 */
+  --fs-h3: 20px;        /* 标题 3 */
+  --fs-h2: 24px;        /* 标题 2 / 页面标题 */
+  --fs-h1: 30px;        /* 标题 1 */
+  --fs-metric: 32px;    /* 数字指标 */
+  --fs-metric-lg: 40px; /* 大数字指标 */
+
+  /* font weights */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  /* line heights */
+  --lh-tight: 1.25;   /* 标题 / 指标 */
+  --lh-snug: 1.4;     /* 子标题 */
+  --lh-normal: 1.6;   /* 正文 */
+}
+
+/* ----------------------------------------------------------
+   3. SPACING  (8pt grid)
+   ---------------------------------------------------------- */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+}
+
+/* ----------------------------------------------------------
+   4. RADIUS  (偏圆润)
+   ---------------------------------------------------------- */
+:root {
+  --radius-xs: 6px;
+  --radius-sm: 8px;    /* 小：标签 / 输入框内元素 */
+  --radius-md: 12px;   /* 中：按钮 / 输入框 / 下拉 */
+  --radius-lg: 16px;   /* 大：卡片 */
+  --radius-xl: 20px;   /* 超大：弹层 / 大卡片 */
+  --radius-pill: 999px;/* 胶囊：状态标签 / 头像 */
+}
+
+/* ----------------------------------------------------------
+   5. SHADOW / ELEVATION
+   柔和阴影区分层级，不用粗描边
+   ---------------------------------------------------------- */
+:root {
+  --shadow-card: 0 1px 2px rgba(27, 35, 51, .04), 0 4px 16px rgba(27, 35, 51, .06);
+  --shadow-hover: 0 2px 6px rgba(27, 35, 51, .06), 0 12px 28px rgba(27, 35, 51, .10);
+  --shadow-popover: 0 4px 12px rgba(27, 35, 51, .08), 0 16px 40px rgba(27, 35, 51, .14);
+  --shadow-focus: 0 0 0 3px rgba(59, 108, 246, .18); /* focus ring */
+}
+
+/* ============================================================
+   6. COLOR — LIGHT (default)
+   ============================================================ */
+:root {
+  /* -- Primary -- */
+  --color-primary: #3B6CF6;
+  --color-primary-hover: #2E5AE0;
+  --color-primary-active: #2349C2;
+  --color-primary-bg: #EBF1FE;        /* 浅色背景态 */
+
+  /* -- Functional -- */
+  --color-success: #18A05C;
+  --color-success-bg: #E5F6ED;
+  --color-warning: #F09A1A;
+  --color-warning-bg: #FEF3E0;
+  --color-danger: #E84A3F;
+  --color-danger-bg: #FDEAE8;
+  --color-info: #1B9CD8;
+  --color-info-bg: #E3F3FB;
+
+  /* -- Neutral gray scale (6+ steps) -- */
+  --gray-50:  #F8F9FB;
+  --gray-100: #F1F3F7;
+  --gray-200: #E4E7EC;
+  --gray-300: #D2D7E0;
+  --gray-400: #9AA3B2;
+  --gray-500: #6B7588;
+  --gray-600: #4A5366;
+  --gray-700: #333B4D;
+  --gray-800: #232A38;
+  --gray-900: #1B2333;
+
+  /* -- Text -- */
+  --text-primary: #1B2333;     /* 主文字 */
+  --text-secondary: #5A6478;   /* 次要文字 */
+  --text-placeholder: #9AA3B2; /* 占位 */
+  --text-disabled: #C2C8D2;    /* 禁用 */
+  --text-inverse: #FFFFFF;     /* 反白（主色背景上） */
+
+  /* -- Surface / structural -- */
+  --border: #E4E7EC;           /* 边框 */
+  --border-strong: #D2D7E0;    /* 强调边框 / 输入聚焦前 */
+  --divider: #EEF0F4;          /* 分割线 */
+  --bg-page: #F5F6FA;          /* 页面背景 */
+  --bg-card: #FFFFFF;          /* 卡片背景 */
+  --bg-subtle: #F1F3F7;        /* 次级填充 / hover */
+  --bg-overlay: rgba(27, 35, 51, .45); /* 遮罩 */
+
+  /* ---- CHART: categorical (chart-1 ~ chart-8) ---- */
+  --chart-1: #3B6CF6; /* 蓝 */
+  --chart-2: #18B89C; /* 青绿 */
+  --chart-3: #F5A524; /* 琥珀 */
+  --chart-4: #8A6CF6; /* 紫 */
+  --chart-5: #F0685A; /* 珊瑚红 */
+  --chart-6: #2BA6E0; /* 天蓝 */
+  --chart-7: #5FBF6A; /* 草绿 */
+  --chart-8: #EC6FA8; /* 粉 */
+
+  /* ---- CHART: sequential (单色相 浅→深, 基于主色) ---- */
+  --chart-seq-1: #EBF1FE;
+  --chart-seq-2: #C5D7FC;
+  --chart-seq-3: #9CB8FA;
+  --chart-seq-4: #6E93F8;
+  --chart-seq-5: #3B6CF6;
+  --chart-seq-6: #2349C2;
+
+  /* ---- CHART: semantic (与功能色一致) ---- */
+  --chart-good: #18A05C;  /* 好 / 达标 */
+  --chart-warn: #F09A1A;  /* 警示 / 临近超时 */
+  --chart-bad:  #E84A3F;  /* 超标 / 异常 */
+
+  /* ---- CHART: channel (固定维度锁定配色) ---- */
+  --chart-channel-online: #3B6CF6; /* 在线 */
+  --chart-channel-email:  #18B89C; /* 邮件 */
+  --chart-channel-phone:  #F5A524; /* 电话 */
+
+  /* ---- CHART: auxiliary (弱化, 不抢数据) ---- */
+  --chart-axis: #D2D7E0;      /* 坐标轴线 */
+  --chart-grid: #EEF0F4;      /* 网格线 */
+  --chart-tick: #9AA3B2;      /* 刻度文字 */
+  --chart-legend: #5A6478;    /* 图例文字 */
+  --chart-tooltip-bg: #FFFFFF;
+  --chart-tooltip-text: #1B2333;
+  --chart-tooltip-border: #E4E7EC;
+}
+
+/* ============================================================
+   7. COLOR — DARK  (data-theme="dark")
+   一一对应浅色 token
+   ============================================================ */
+[data-theme="dark"] {
+  /* -- Primary -- */
+  --color-primary: #5B83F8;
+  --color-primary-hover: #739AFB;
+  --color-primary-active: #4A6FE8;
+  --color-primary-bg: #1C2746;
+
+  /* -- Functional -- */
+  --color-success: #2BC281;
+  --color-success-bg: #13301F;
+  --color-warning: #F3B13E;
+  --color-warning-bg: #3A2B12;
+  --color-danger: #F0685A;
+  --color-danger-bg: #3A1E1B;
+  --color-info: #3BB6EC;
+  --color-info-bg: #11303E;
+
+  /* -- Neutral gray scale (反向) -- */
+  --gray-50:  #161C28;
+  --gray-100: #1C2332;
+  --gray-200: #2A3346;
+  --gray-300: #3A455C;
+  --gray-400: #6B7488;
+  --gray-500: #8B95A8;
+  --gray-600: #AAB4C5;
+  --gray-700: #C6CDD9;
+  --gray-800: #DDE2EB;
+  --gray-900: #EDEFF4;
+
+  /* -- Text -- */
+  --text-primary: #E8EBF2;
+  --text-secondary: #9AA3B5;
+  --text-placeholder: #6B7488;
+  --text-disabled: #4A5263;
+  --text-inverse: #FFFFFF;
+
+  /* -- Surface / structural -- */
+  --border: #2A3346;
+  --border-strong: #3A455C;
+  --divider: #232B3B;
+  --bg-page: #0F1420;
+  --bg-card: #181E2C;
+  --bg-subtle: #1F2738;
+  --bg-overlay: rgba(0, 0, 0, .6);
+
+  /* ---- CHART: categorical (深色版本, 略提亮以在深底上清晰) ---- */
+  --chart-1: #5B83F8;
+  --chart-2: #2BC9AC;
+  --chart-3: #F5B13E;
+  --chart-4: #9F86F8;
+  --chart-5: #F47E70;
+  --chart-6: #45B6EC;
+  --chart-7: #6FCF7A;
+  --chart-8: #F083B8;
+
+  /* ---- CHART: sequential ---- */
+  --chart-seq-1: #1C2746;
+  --chart-seq-2: #294079;
+  --chart-seq-3: #3A5BAE;
+  --chart-seq-4: #4E73DC;
+  --chart-seq-5: #5B83F8;
+  --chart-seq-6: #88A6FB;
+
+  /* ---- CHART: semantic ---- */
+  --chart-good: #2BC281;
+  --chart-warn: #F3B13E;
+  --chart-bad:  #F0685A;
+
+  /* ---- CHART: channel ---- */
+  --chart-channel-online: #5B83F8;
+  --chart-channel-email:  #2BC9AC;
+  --chart-channel-phone:  #F5B13E;
+
+  /* ---- CHART: auxiliary ---- */
+  --chart-axis: #3A455C;
+  --chart-grid: #232B3B;
+  --chart-tick: #6B7488;
+  --chart-legend: #9AA3B5;
+  --chart-tooltip-bg: #1F2738;
+  --chart-tooltip-text: #E8EBF2;
+  --chart-tooltip-border: #2A3346;
+
+  /* elevation: deeper, lower-opacity-friendly */
+  --shadow-card: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.36);
+  --shadow-hover: 0 2px 6px rgba(0,0,0,.36), 0 12px 28px rgba(0,0,0,.46);
+  --shadow-popover: 0 4px 12px rgba(0,0,0,.4), 0 16px 40px rgba(0,0,0,.55);
+  --shadow-focus: 0 0 0 3px rgba(91, 131, 248, .28);
+}
+
+/* ============================================================
+   8. SEMANTIC TYPE CLASSES  (apply directly)
+   ============================================================ */
+.ds-h1 { font: var(--fw-extrabold) var(--fs-h1)/var(--lh-tight) var(--font-sans); color: var(--text-primary); letter-spacing: -.01em; }
+.ds-h2 { font: var(--fw-bold) var(--fs-h2)/var(--lh-tight) var(--font-sans); color: var(--text-primary); letter-spacing: -.01em; }
+.ds-h3 { font: var(--fw-bold) var(--fs-h3)/var(--lh-snug) var(--font-sans); color: var(--text-primary); }
+.ds-h4 { font: var(--fw-semibold) var(--fs-h4)/var(--lh-snug) var(--font-sans); color: var(--text-primary); }
+.ds-body { font: var(--fw-regular) var(--fs-body)/var(--lh-normal) var(--font-sans); color: var(--text-primary); }
+.ds-body-strong { font: var(--fw-semibold) var(--fs-body)/var(--lh-normal) var(--font-sans); color: var(--text-primary); }
+.ds-secondary { font: var(--fw-regular) var(--fs-secondary)/var(--lh-snug) var(--font-sans); color: var(--text-secondary); }
+.ds-caption { font: var(--fw-regular) var(--fs-caption)/var(--lh-snug) var(--font-sans); color: var(--text-placeholder); }
+.ds-metric { font: var(--fw-extrabold) var(--fs-metric)/var(--lh-tight) var(--font-num); color: var(--text-primary); font-feature-settings: var(--num-feat); letter-spacing: -.02em; }
+.ds-num { font-family: var(--font-num); font-feature-settings: var(--num-feat); }

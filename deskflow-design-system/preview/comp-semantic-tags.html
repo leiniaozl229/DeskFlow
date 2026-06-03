@@ -1,0 +1,24 @@
+<!-- @dsCard group="Components" -->
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components.css">
+<style>body{margin:0;padding:20px;background:var(--bg-card)}
+  .ttl{font-size:11px;color:var(--text-placeholder);margin:0 0 10px;font-weight:600}
+  .grp{display:flex;gap:9px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+  .k{font-size:12px;color:var(--text-secondary);width:54px}
+</style></head><body>
+  <div class="ttl">工单优先级 → 颜色映射</div>
+  <div class="grp"><span class="k">紧急</span><span class="tag tag-danger"><span class="dot"></span>紧急</span>
+    <span class="k">高</span><span class="tag tag-warning"><span class="dot"></span>高</span>
+    <span class="k">中</span><span class="tag tag-info"><span class="dot"></span>中</span>
+    <span class="k">低</span><span class="tag tag-neutral"><span class="dot"></span>低</span>
+  </div>
+  <div class="ttl" style="margin-top:6px">工单状态 → 颜色映射</div>
+  <div class="grp">
+    <span class="tag tag-warning"><span class="dot"></span>待处理</span>
+    <span class="tag tag-primary"><span class="dot"></span>处理中</span>
+    <span class="tag tag-info"><span class="dot"></span>待回复</span>
+    <span class="tag tag-success"><span class="dot"></span>已解决</span>
+    <span class="tag tag-neutral"><span class="dot"></span>已关闭</span>
+  </div>
+</body></html>
