@@ -6,92 +6,90 @@
 
 :root,
 [data-theme='dark'] {
-  /* —— 语义色阶 —— 每个 type 都桥接 Element 的完整色阶，避免回退到 Element 内置基色：
-       base        → --color-{type}
-       light-3     → --color-{type}-hover    （与 DeskFlow「hover 加深」一致）
-       light-5/7/8 → color-mix(base ↔ --bg-card) 派生的浅色档（随主题自适应）
-       light-9     → --color-{type}-bg        （设计系统精调的浅底）
-       dark-2      → --color-{type}-active
-     color-mix 需要现代浏览器（Chrome 111+ / Safari 16.2+ / FF 113+）。 */
+  /* —— 语义色阶 —— DeskFlow token 命名已对齐 Element，桥接为纯 1:1 别名（无 color-mix）。
+     色阶定义见 tokens.scss（base / light-3/5/7/8/9 / dark-2，全显式 hex）。 */
 
   /* primary */
   --el-color-primary: var(--color-primary);
-  --el-color-primary-light-3: var(--color-primary-hover);
-  --el-color-primary-light-5: color-mix(in srgb, var(--color-primary), var(--bg-card) 50%);
-  --el-color-primary-light-7: color-mix(in srgb, var(--color-primary), var(--bg-card) 70%);
-  --el-color-primary-light-8: color-mix(in srgb, var(--color-primary), var(--bg-card) 80%);
-  --el-color-primary-light-9: var(--color-primary-bg);
-  --el-color-primary-dark-2: var(--color-primary-active);
+  --el-color-primary-light-3: var(--color-primary-light-3);
+  --el-color-primary-light-5: var(--color-primary-light-5);
+  --el-color-primary-light-7: var(--color-primary-light-7);
+  --el-color-primary-light-8: var(--color-primary-light-8);
+  --el-color-primary-light-9: var(--color-primary-light-9);
+  --el-color-primary-dark-2: var(--color-primary-dark-2);
 
   /* success */
   --el-color-success: var(--color-success);
-  --el-color-success-light-3: var(--color-success-hover);
-  --el-color-success-light-5: color-mix(in srgb, var(--color-success), var(--bg-card) 50%);
-  --el-color-success-light-7: color-mix(in srgb, var(--color-success), var(--bg-card) 70%);
-  --el-color-success-light-8: color-mix(in srgb, var(--color-success), var(--bg-card) 80%);
-  --el-color-success-light-9: var(--color-success-bg);
-  --el-color-success-dark-2: var(--color-success-active);
+  --el-color-success-light-3: var(--color-success-light-3);
+  --el-color-success-light-5: var(--color-success-light-5);
+  --el-color-success-light-7: var(--color-success-light-7);
+  --el-color-success-light-8: var(--color-success-light-8);
+  --el-color-success-light-9: var(--color-success-light-9);
+  --el-color-success-dark-2: var(--color-success-dark-2);
 
   /* warning */
   --el-color-warning: var(--color-warning);
-  --el-color-warning-light-3: var(--color-warning-hover);
-  --el-color-warning-light-5: color-mix(in srgb, var(--color-warning), var(--bg-card) 50%);
-  --el-color-warning-light-7: color-mix(in srgb, var(--color-warning), var(--bg-card) 70%);
-  --el-color-warning-light-8: color-mix(in srgb, var(--color-warning), var(--bg-card) 80%);
-  --el-color-warning-light-9: var(--color-warning-bg);
-  --el-color-warning-dark-2: var(--color-warning-active);
+  --el-color-warning-light-3: var(--color-warning-light-3);
+  --el-color-warning-light-5: var(--color-warning-light-5);
+  --el-color-warning-light-7: var(--color-warning-light-7);
+  --el-color-warning-light-8: var(--color-warning-light-8);
+  --el-color-warning-light-9: var(--color-warning-light-9);
+  --el-color-warning-dark-2: var(--color-warning-dark-2);
 
   /* danger / error */
   --el-color-danger: var(--color-danger);
-  --el-color-danger-light-3: var(--color-danger-hover);
-  --el-color-danger-light-5: color-mix(in srgb, var(--color-danger), var(--bg-card) 50%);
-  --el-color-danger-light-7: color-mix(in srgb, var(--color-danger), var(--bg-card) 70%);
-  --el-color-danger-light-8: color-mix(in srgb, var(--color-danger), var(--bg-card) 80%);
-  --el-color-danger-light-9: var(--color-danger-bg);
-  --el-color-danger-dark-2: var(--color-danger-active);
+  --el-color-danger-light-3: var(--color-danger-light-3);
+  --el-color-danger-light-5: var(--color-danger-light-5);
+  --el-color-danger-light-7: var(--color-danger-light-7);
+  --el-color-danger-light-8: var(--color-danger-light-8);
+  --el-color-danger-light-9: var(--color-danger-light-9);
+  --el-color-danger-dark-2: var(--color-danger-dark-2);
   --el-color-error: var(--color-danger);
-  --el-color-error-light-3: var(--color-danger-hover);
-  --el-color-error-light-9: var(--color-danger-bg);
-  --el-color-error-dark-2: var(--color-danger-active);
+  --el-color-error-light-3: var(--color-danger-light-3);
+  --el-color-error-light-5: var(--color-danger-light-5);
+  --el-color-error-light-7: var(--color-danger-light-7);
+  --el-color-error-light-8: var(--color-danger-light-8);
+  --el-color-error-light-9: var(--color-danger-light-9);
+  --el-color-error-dark-2: var(--color-danger-dark-2);
 
   /* info */
   --el-color-info: var(--color-info);
-  --el-color-info-light-3: var(--color-info-hover);
-  --el-color-info-light-5: color-mix(in srgb, var(--color-info), var(--bg-card) 50%);
-  --el-color-info-light-7: color-mix(in srgb, var(--color-info), var(--bg-card) 70%);
-  --el-color-info-light-8: color-mix(in srgb, var(--color-info), var(--bg-card) 80%);
-  --el-color-info-light-9: var(--color-info-bg);
-  --el-color-info-dark-2: var(--color-info-active);
+  --el-color-info-light-3: var(--color-info-light-3);
+  --el-color-info-light-5: var(--color-info-light-5);
+  --el-color-info-light-7: var(--color-info-light-7);
+  --el-color-info-light-8: var(--color-info-light-8);
+  --el-color-info-light-9: var(--color-info-light-9);
+  --el-color-info-dark-2: var(--color-info-dark-2);
 
-  /* 文本 */
-  --el-text-color-primary: var(--text-primary);
-  --el-text-color-regular: var(--text-secondary);
-  --el-text-color-secondary: var(--text-secondary);
-  --el-text-color-placeholder: var(--text-placeholder);
-  --el-text-color-disabled: var(--text-disabled);
+  /* 文本（1:1） */
+  --el-text-color-primary: var(--text-color-primary);
+  --el-text-color-regular: var(--text-color-regular);
+  --el-text-color-secondary: var(--text-color-secondary);
+  --el-text-color-placeholder: var(--text-color-placeholder);
+  --el-text-color-disabled: var(--text-color-disabled);
 
-  /* 背景 */
-  --el-bg-color: var(--bg-card);
-  --el-bg-color-overlay: var(--bg-card);
-  --el-bg-color-page: var(--bg-page);
+  /* 背景（1:1） */
+  --el-bg-color: var(--bg-color);
+  --el-bg-color-overlay: var(--bg-color);
+  --el-bg-color-page: var(--bg-color-page);
 
-  /* 填充梯度（darker → extra-light）全部锚到 DeskFlow 灰阶，避免回退 Element 内置灰 */
-  --el-fill-color-darker: var(--gray-300);
-  --el-fill-color-dark: var(--gray-200);
-  --el-fill-color: var(--gray-100);
-  --el-fill-color-light: var(--bg-subtle);
-  --el-fill-color-lighter: var(--gray-50);
-  --el-fill-color-extra-light: var(--gray-50);
-  --el-fill-color-blank: var(--bg-card);
+  /* 填充梯度（1:1） */
+  --el-fill-color-darker: var(--fill-color-darker);
+  --el-fill-color-dark: var(--fill-color-dark);
+  --el-fill-color: var(--fill-color);
+  --el-fill-color-light: var(--fill-color-light);
+  --el-fill-color-lighter: var(--fill-color-lighter);
+  --el-fill-color-extra-light: var(--fill-color-extra-light);
+  --el-fill-color-blank: var(--fill-color-blank);
 
-  /* 边框梯度（darker → extra-light）+ hover（已语义化为 --border-hover）*/
-  --el-border-color-darker: var(--border-strong);
-  --el-border-color-dark: var(--border-strong);
-  --el-border-color: var(--border);
-  --el-border-color-light: var(--border);
-  --el-border-color-lighter: var(--divider);
-  --el-border-color-extra-light: var(--divider);
-  --el-border-color-hover: var(--border-hover);
+  /* 边框梯度（1:1） */
+  --el-border-color-darker: var(--border-color-darker);
+  --el-border-color-dark: var(--border-color-dark);
+  --el-border-color: var(--border-color);
+  --el-border-color-light: var(--border-color-light);
+  --el-border-color-lighter: var(--border-color-lighter);
+  --el-border-color-extra-light: var(--border-color-extra-light);
+  --el-border-color-hover: var(--border-color-hover);
 
   /* 圆角：跟随设计系统的圆润档位 */
   --el-border-radius-base: var(--radius-md);

@@ -98,33 +98,70 @@
    6. COLOR — LIGHT (默认)
    ============================================================ */
 :root {
+  /* ------------------------------------------------------------
+     语义色阶 —— 命名对齐 Element：base / light-3 / 5 / 7 / 8 / 9 / dark-2。
+     light-3/5/7/8 由 base 与白按 30/50/70/80% 混合算得（全显式 hex，无 color-mix）；
+     light-9 = 设计系统精调浅底；dark-2 = 加深档。Element 桥接 1:1。
+     ------------------------------------------------------------ */
   /* -- Primary 主色 -- */
   --color-primary: #3b6cf6;
-  --color-primary-hover: #2e5ae0;
-  --color-primary-active: #2349c2;
-  --color-primary-bg: #ebf1fe;        /* 浅色背景态 */
-
-  /* -- Functional 功能色（base / hover / active / 浅底，与 primary 对称）--
-     hover/active 为加深档，用于桥接 Element 的 light-3 与 dark-2，
-     使 ElMessage / el-tag / el-button 的功能态使用本设计系统的色相。 */
+  --color-primary-light-3: #7698f9;
+  --color-primary-light-5: #9db6fb;
+  --color-primary-light-7: #c4d3fc;
+  --color-primary-light-8: #d8e2fd;
+  --color-primary-light-9: #ebf1fe;
+  --color-primary-dark-2: #2349c2;
+  /* -- Success -- */
   --color-success: #18a05c;
-  --color-success-hover: #158a4f;
-  --color-success-active: #11703f;
-  --color-success-bg: #e5f6ed;
+  --color-success-light-3: #5dbd8d;
+  --color-success-light-5: #8cd0ae;
+  --color-success-light-7: #bae3ce;
+  --color-success-light-8: #d1ecde;
+  --color-success-light-9: #e5f6ed;
+  --color-success-dark-2: #11703f;
+  /* -- Warning -- */
   --color-warning: #f09a1a;
-  --color-warning-hover: #d9880f;
-  --color-warning-active: #bc7408;
-  --color-warning-bg: #fef3e0;
+  --color-warning-light-3: #f5b85f;
+  --color-warning-light-5: #f8cd8d;
+  --color-warning-light-7: #fbe1ba;
+  --color-warning-light-8: #fcebd1;
+  --color-warning-light-9: #fef3e0;
+  --color-warning-dark-2: #bc7408;
+  /* -- Danger -- */
   --color-danger: #e84a3f;
-  --color-danger-hover: #d43a30;
-  --color-danger-active: #b72e25;
-  --color-danger-bg: #fdeae8;
+  --color-danger-light-3: #ef8079;
+  --color-danger-light-5: #f4a59f;
+  --color-danger-light-7: #f8c9c5;
+  --color-danger-light-8: #fadbd9;
+  --color-danger-light-9: #fdeae8;
+  --color-danger-dark-2: #b72e25;
+  /* -- Info -- */
   --color-info: #1b9cd8;
-  --color-info-hover: #1587bd;
-  --color-info-active: #0f6e9b;
-  --color-info-bg: #e3f3fb;
+  --color-info-light-3: #5fbae4;
+  --color-info-light-5: #8dceec;
+  --color-info-light-7: #bbe1f3;
+  --color-info-light-8: #d1ebf7;
+  --color-info-light-9: #e3f3fb;
+  --color-info-dark-2: #0f6e9b;
 
-  /* -- Neutral 中性灰阶（6+ 级）-- */
+  /* -- 兼容别名（旧语义名 → Element 档位；组件层零改动）-- */
+  --color-primary-bg: var(--color-primary-light-9);
+  --color-primary-active: var(--color-primary-dark-2);
+  --color-primary-hover: #2e5ae0; /* DeskFlow 专有 hover（介于 base 与 dark-2，Element 无对应档）*/
+  --color-success-bg: var(--color-success-light-9);
+  --color-success-active: var(--color-success-dark-2);
+  --color-success-hover: #158a4f;
+  --color-warning-bg: var(--color-warning-light-9);
+  --color-warning-active: var(--color-warning-dark-2);
+  --color-warning-hover: #d9880f;
+  --color-danger-bg: var(--color-danger-light-9);
+  --color-danger-active: var(--color-danger-dark-2);
+  --color-danger-hover: #d43a30;
+  --color-info-bg: var(--color-info-light-9);
+  --color-info-active: var(--color-info-dark-2);
+  --color-info-hover: #1587bd;
+
+  /* -- Neutral 中性灰阶（primitive 调色板）-- */
   --gray-50: #f8f9fb;
   --gray-100: #f1f3f7;
   --gray-200: #e4e7ec;
@@ -136,22 +173,47 @@
   --gray-800: #232a38;
   --gray-900: #1b2333;
 
-  /* -- Text 文字 -- */
-  --text-primary: #1b2333;     /* 主文字 */
-  --text-secondary: #5a6478;   /* 次要文字 */
-  --text-placeholder: #9aa3b2; /* 占位 */
-  --text-disabled: #c2c8d2;    /* 禁用 */
-  --text-inverse: #ffffff;     /* 反白（主色背景上） */
+  /* -- 文本（命名对齐 Element：text-color-*）-- */
+  --text-color-primary: #1b2333;
+  --text-color-regular: #5a6478;
+  --text-color-secondary: #5a6478;
+  --text-color-placeholder: #9aa3b2;
+  --text-color-disabled: #c2c8d2;
+  --text-color-inverse: #ffffff;
 
-  /* -- Surface / structural 表面与结构 -- */
-  --border: #e4e7ec;           /* 边框 */
-  --border-strong: #d2d7e0;    /* 强调边框 / 输入聚焦前 */
-  --border-hover: #9aa3b2;     /* 输入/选择/次按钮 hover 边框（= gray-400 语义化）*/
-  --divider: #eef0f4;          /* 分割线 */
-  --bg-page: #f5f6fa;          /* 页面背景 */
-  --bg-card: #ffffff;          /* 卡片背景 */
-  --bg-subtle: #f1f3f7;        /* 次级填充 / hover */
-  --bg-overlay: rgba(27, 35, 51, 0.45); /* 遮罩 */
+  /* -- 背景 / 填充 / 边框（命名对齐 Element）-- */
+  --bg-color: #ffffff;          /* 卡片 / 基础面 */
+  --bg-color-page: #f5f6fa;     /* 页面背景 */
+  --bg-color-overlay: rgba(27, 35, 51, 0.45); /* 遮罩 scrim */
+  --fill-color-darker: #d2d7e0;
+  --fill-color-dark: #e4e7ec;
+  --fill-color: #f1f3f7;
+  --fill-color-light: #f1f3f7;  /* 次级填充 / hover */
+  --fill-color-lighter: #f8f9fb;
+  --fill-color-extra-light: #f8f9fb;
+  --fill-color-blank: #ffffff;
+  --border-color-darker: #d2d7e0;
+  --border-color-dark: #d2d7e0;
+  --border-color: #e4e7ec;
+  --border-color-light: #e4e7ec;
+  --border-color-lighter: #eef0f4;
+  --border-color-extra-light: #eef0f4;
+  --border-color-hover: #9aa3b2;
+
+  /* -- 兼容别名（旧语义名 → Element 命名；组件层零改动）-- */
+  --text-primary: var(--text-color-primary);
+  --text-secondary: var(--text-color-secondary);
+  --text-placeholder: var(--text-color-placeholder);
+  --text-disabled: var(--text-color-disabled);
+  --text-inverse: var(--text-color-inverse);
+  --bg-card: var(--bg-color);
+  --bg-page: var(--bg-color-page);
+  --bg-subtle: var(--fill-color-light);
+  --bg-overlay: var(--bg-color-overlay);
+  --border: var(--border-color);
+  --border-strong: var(--border-color-dark);
+  --border-hover: var(--border-color-hover);
+  --divider: var(--border-color-lighter);
 
   /* ---- CHART: categorical 分类色 (chart-1 ~ chart-8) ---- */
   --chart-1: #3b6cf6; /* 蓝 */
@@ -196,31 +258,66 @@
    一一对应浅色 token；组件无需改动即可翻主题。
    ============================================================ */
 [data-theme='dark'] {
+  /* -- 语义色阶（暗色：light-3/5/7/8 由 base 与暗面按 30/50/70/80% 混合）-- */
   /* -- Primary 主色 -- */
   --color-primary: #5b83f8;
-  --color-primary-hover: #739afb;
-  --color-primary-active: #4a6fe8;
-  --color-primary-bg: #1c2746;
-
-  /* -- Functional 功能色（深色：hover 提亮 / active 略深，对应 primary-dark）-- */
+  --color-primary-light-3: #4765bb;
+  --color-primary-light-5: #3a5192;
+  --color-primary-light-7: #2c3c69;
+  --color-primary-light-8: #253255;
+  --color-primary-light-9: #1c2746;
+  --color-primary-dark-2: #4a6fe8;
+  /* -- Success -- */
   --color-success: #2bc281;
-  --color-success-hover: #4fd198;
-  --color-success-active: #23a86e;
-  --color-success-bg: #13301f;
+  --color-success-light-3: #259168;
+  --color-success-light-5: #227057;
+  --color-success-light-7: #1e4f46;
+  --color-success-light-8: #1c3f3d;
+  --color-success-light-9: #13301f;
+  --color-success-dark-2: #23a86e;
+  /* -- Warning -- */
   --color-warning: #f3b13e;
-  --color-warning-hover: #f7c268;
-  --color-warning-active: #d9992f;
-  --color-warning-bg: #3a2b12;
+  --color-warning-light-3: #b18539;
+  --color-warning-light-5: #866835;
+  --color-warning-light-7: #5a4a31;
+  --color-warning-light-8: #443b30;
+  --color-warning-light-9: #3a2b12;
+  --color-warning-dark-2: #d9992f;
+  /* -- Danger -- */
   --color-danger: #f0685a;
-  --color-danger-hover: #f4847b;
-  --color-danger-active: #d5544a;
-  --color-danger-bg: #3a1e1b;
+  --color-danger-light-3: #af524c;
+  --color-danger-light-5: #844343;
+  --color-danger-light-7: #59343a;
+  --color-danger-light-8: #432d35;
+  --color-danger-light-9: #3a1e1b;
+  --color-danger-dark-2: #d5544a;
+  /* -- Info -- */
   --color-info: #3bb6ec;
-  --color-info-hover: #5fc5f0;
-  --color-info-active: #2e9ccf;
-  --color-info-bg: #11303e;
+  --color-info-light-3: #3188b2;
+  --color-info-light-5: #2a6a8c;
+  --color-info-light-7: #234c66;
+  --color-info-light-8: #1f3c52;
+  --color-info-light-9: #11303e;
+  --color-info-dark-2: #2e9ccf;
 
-  /* -- Neutral 中性灰阶（反向）-- */
+  /* -- 兼容别名 -- */
+  --color-primary-bg: var(--color-primary-light-9);
+  --color-primary-active: var(--color-primary-dark-2);
+  --color-primary-hover: #739afb;
+  --color-success-bg: var(--color-success-light-9);
+  --color-success-active: var(--color-success-dark-2);
+  --color-success-hover: #4fd198;
+  --color-warning-bg: var(--color-warning-light-9);
+  --color-warning-active: var(--color-warning-dark-2);
+  --color-warning-hover: #f7c268;
+  --color-danger-bg: var(--color-danger-light-9);
+  --color-danger-active: var(--color-danger-dark-2);
+  --color-danger-hover: #f4847b;
+  --color-info-bg: var(--color-info-light-9);
+  --color-info-active: var(--color-info-dark-2);
+  --color-info-hover: #5fc5f0;
+
+  /* -- Neutral 中性灰阶（反向 primitive）-- */
   --gray-50: #161c28;
   --gray-100: #1c2332;
   --gray-200: #2a3346;
@@ -232,22 +329,47 @@
   --gray-800: #dde2eb;
   --gray-900: #edeff4;
 
-  /* -- Text 文字 -- */
-  --text-primary: #e8ebf2;
-  --text-secondary: #9aa3b5;
-  --text-placeholder: #6b7488;
-  --text-disabled: #4a5263;
-  --text-inverse: #ffffff;
+  /* -- 文本 -- */
+  --text-color-primary: #e8ebf2;
+  --text-color-regular: #9aa3b5;
+  --text-color-secondary: #9aa3b5;
+  --text-color-placeholder: #6b7488;
+  --text-color-disabled: #4a5263;
+  --text-color-inverse: #ffffff;
 
-  /* -- Surface / structural 表面与结构 -- */
-  --border: #2a3346;
-  --border-strong: #3a455c;
-  --border-hover: #6b7488;     /* hover 边框（= gray-400）*/
-  --divider: #232b3b;
-  --bg-page: #0f1420;
-  --bg-card: #181e2c;
-  --bg-subtle: #1f2738;
-  --bg-overlay: rgba(0, 0, 0, 0.6);
+  /* -- 背景 / 填充 / 边框 -- */
+  --bg-color: #181e2c;
+  --bg-color-page: #0f1420;
+  --bg-color-overlay: rgba(0, 0, 0, 0.6);
+  --fill-color-darker: #3a455c;
+  --fill-color-dark: #2a3346;
+  --fill-color: #1c2332;
+  --fill-color-light: #1f2738;
+  --fill-color-lighter: #161c28;
+  --fill-color-extra-light: #161c28;
+  --fill-color-blank: #181e2c;
+  --border-color-darker: #3a455c;
+  --border-color-dark: #3a455c;
+  --border-color: #2a3346;
+  --border-color-light: #2a3346;
+  --border-color-lighter: #232b3b;
+  --border-color-extra-light: #232b3b;
+  --border-color-hover: #6b7488;
+
+  /* -- 兼容别名 -- */
+  --text-primary: var(--text-color-primary);
+  --text-secondary: var(--text-color-secondary);
+  --text-placeholder: var(--text-color-placeholder);
+  --text-disabled: var(--text-color-disabled);
+  --text-inverse: var(--text-color-inverse);
+  --bg-card: var(--bg-color);
+  --bg-page: var(--bg-color-page);
+  --bg-subtle: var(--fill-color-light);
+  --bg-overlay: var(--bg-color-overlay);
+  --border: var(--border-color);
+  --border-strong: var(--border-color-dark);
+  --border-hover: var(--border-color-hover);
+  --divider: var(--border-color-lighter);
 
   /* ---- CHART: categorical 分类色（深色版本，略提亮以在深底上清晰）---- */
   --chart-1: #5b83f8;

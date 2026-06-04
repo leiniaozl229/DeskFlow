@@ -6,7 +6,7 @@
  */
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import PageContainer from '@/components/pro/PageContainer.vue'
-import ColorSwatch from '@/components/devkit/ColorSwatch.vue'
+import ColorRampCard, { type RampStep } from '@/components/devkit/ColorRampCard.vue'
 import DsIcon from '@/components/base/DsIcon.vue'
 import DsTag from '@/components/base/DsTag.vue'
 import DsAvatar from '@/components/base/DsAvatar.vue'
@@ -25,53 +25,83 @@ import type { TicketStatus, TicketPriority, Channel } from '@/types'
 
 const app = useAppStore()
 
-/* —— Token 数据集 —— */
-const brand = [
-  { token: '--color-primary', label: '主色' },
-  { token: '--color-primary-hover', label: 'Hover' },
-  { token: '--color-primary-active', label: 'Active' },
-  { token: '--color-primary-bg', label: '浅背景' },
+/* —— 颜色：语义色阶（命名对齐 Element，竖向深浅梯度，标注兼容别名）—— */
+const SEMANTIC = ['primary', 'success', 'warning', 'danger', 'info'] as const
+const SEM_TITLE: Record<string, string> = {
+  primary: '主色 Primary',
+  success: '成功 Success',
+  warning: '警告 Warning',
+  danger: '危险 Danger',
+  info: '信息 Info',
+}
+function ramp(key: string): RampStep[] {
+  return [
+    { token: `--color-${key}-light-9`, alias: `--color-${key}-bg` },
+    { token: `--color-${key}-light-8` },
+    { token: `--color-${key}-light-7` },
+    { token: `--color-${key}-light-5` },
+    { token: `--color-${key}-light-3` },
+    { token: `--color-${key}`, note: 'base' },
+    { token: `--color-${key}-hover`, note: 'hover · 专有' },
+    { token: `--color-${key}-dark-2`, alias: `--color-${key}-active` },
+  ]
+}
+
+/* —— 颜色：中性（文本 / 背景填充 / 边框 / 灰阶）—— */
+const textSteps: RampStep[] = [
+  { token: '--text-color-primary', alias: '--text-primary' },
+  { token: '--text-color-regular', note: 'Element regular' },
+  { token: '--text-color-secondary', alias: '--text-secondary' },
+  { token: '--text-color-placeholder', alias: '--text-placeholder' },
+  { token: '--text-color-disabled', alias: '--text-disabled' },
+  { token: '--text-color-inverse', alias: '--text-inverse' },
 ]
-const functional = [
-  { token: '--color-success', label: '成功' },
-  { token: '--color-success-bg', label: '成功 浅底' },
-  { token: '--color-warning', label: '警告' },
-  { token: '--color-warning-bg', label: '警告 浅底' },
-  { token: '--color-danger', label: '危险' },
-  { token: '--color-danger-bg', label: '危险 浅底' },
-  { token: '--color-info', label: '信息' },
-  { token: '--color-info-bg', label: '信息 浅底' },
+const fillSteps: RampStep[] = [
+  { token: '--bg-color', alias: '--bg-card' },
+  { token: '--fill-color-blank', note: 'Element blank' },
+  { token: '--fill-color-lighter' },
+  { token: '--fill-color-extra-light' },
+  { token: '--fill-color-light', alias: '--bg-subtle' },
+  { token: '--fill-color' },
+  { token: '--fill-color-dark' },
+  { token: '--fill-color-darker' },
+  { token: '--bg-color-page', alias: '--bg-page' },
+  { token: '--bg-color-overlay', alias: '--bg-overlay' },
 ]
-const grays = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900'].map((g) => ({
-  token: `--gray-${g}`,
-  label: `gray-${g}`,
-}))
-const texts = [
-  { token: '--text-primary', label: '主文字' },
-  { token: '--text-secondary', label: '次要' },
-  { token: '--text-placeholder', label: '占位' },
-  { token: '--text-disabled', label: '禁用' },
+const borderSteps: RampStep[] = [
+  { token: '--border-color-extra-light' },
+  { token: '--border-color-lighter', alias: '--divider' },
+  { token: '--border-color-light' },
+  { token: '--border-color', alias: '--border' },
+  { token: '--border-color-dark', alias: '--border-strong' },
+  { token: '--border-color-darker' },
+  { token: '--border-color-hover', alias: '--border-hover' },
 ]
-const surfaces = [
-  { token: '--bg-page', label: '页面背景', border: true },
-  { token: '--bg-card', label: '卡片', border: true },
-  { token: '--bg-subtle', label: '次级填充', border: true },
-  { token: '--border', label: '边框', border: true },
-  { token: '--border-strong', label: '强边框', border: true },
-  { token: '--border-hover', label: 'Hover 边框', border: true },
-  { token: '--divider', label: '分割线', border: true },
+const graySteps: RampStep[] = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900'].map(
+  (g) => ({ token: `--gray-${g}` }),
+)
+
+/* —— 图表配色（同样以色阶卡形式展示）—— */
+const chartCat: RampStep[] = Array.from({ length: 8 }, (_, i) => ({ token: `--chart-${i + 1}` }))
+const chartSeq: RampStep[] = Array.from({ length: 6 }, (_, i) => ({ token: `--chart-seq-${i + 1}` }))
+const chartSemantic: RampStep[] = [
+  { token: '--chart-good', note: '达标' },
+  { token: '--chart-warn', note: '警示' },
+  { token: '--chart-bad', note: '异常' },
 ]
-const chartCat = Array.from({ length: 8 }, (_, i) => ({ token: `--chart-${i + 1}`, label: `chart-${i + 1}` }))
-const chartSeq = Array.from({ length: 6 }, (_, i) => ({ token: `--chart-seq-${i + 1}`, label: `seq-${i + 1}` }))
-const chartSemantic = [
-  { token: '--chart-good', label: '达标' },
-  { token: '--chart-warn', label: '警示' },
-  { token: '--chart-bad', label: '异常' },
+const chartChannel: RampStep[] = [
+  { token: '--chart-channel-online', note: '在线' },
+  { token: '--chart-channel-email', note: '邮件' },
+  { token: '--chart-channel-phone', note: '电话' },
 ]
-const chartChannel = [
-  { token: '--chart-channel-online', label: '在线' },
-  { token: '--chart-channel-email', label: '邮件' },
-  { token: '--chart-channel-phone', label: '电话' },
+const chartAux: RampStep[] = [
+  { token: '--chart-axis', note: '坐标轴' },
+  { token: '--chart-grid', note: '网格' },
+  { token: '--chart-tick', note: '刻度' },
+  { token: '--chart-legend', note: '图例' },
+  { token: '--chart-tooltip-bg', note: 'tooltip 底' },
+  { token: '--chart-tooltip-text', note: 'tooltip 文字' },
+  { token: '--chart-tooltip-border', note: 'tooltip 边' },
 ]
 
 const typeScale = [
@@ -159,13 +189,7 @@ onBeforeUnmount(() => scrollEl?.removeEventListener('scroll', onScroll))
 </script>
 
 <template>
-  <PageContainer title="设计系统" subtitle="Token 与组件清单的活文档 · 实时读取变量值，随主题切换">
-    <template #actions>
-      <button class="btn btn-secondary" @click="app.toggleTheme()">
-        <DsIcon :name="app.theme === 'dark' ? 'sun' : 'moon'" :size="16" />{{ app.theme === 'dark' ? '浅色' : '暗色' }}预览
-      </button>
-    </template>
-
+  <PageContainer>
     <div class="ds-layout">
       <!-- 左侧分类菜单 -->
       <nav class="ds-menu">
@@ -182,27 +206,37 @@ onBeforeUnmount(() => scrollEl?.removeEventListener('scroll', onScroll))
 
       <!-- 右侧内容 -->
       <div class="ds-main">
+        <!-- 页头：仅占内容列，不延伸到左侧菜单上方 -->
+        <div class="page-head ds-head">
+          <div>
+            <div class="page-title">设计系统</div>
+            <div class="page-sub">Token 与组件清单的活文档 · 实时读取变量值，随主题切换</div>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-secondary" @click="app.toggleTheme()">
+              <DsIcon :name="app.theme === 'dark' ? 'sun' : 'moon'" :size="16" />{{ app.theme === 'dark' ? '浅色' : '暗色' }}预览
+            </button>
+          </div>
+        </div>
+
         <!-- ============ 颜色 ============ -->
         <section id="ds-colors" class="ds-sec">
           <h2 class="ds-sec-title">颜色 Tokens</h2>
-          <div class="card card-pad ds-block">
-            <div class="ds-block-title">品牌主色</div>
-            <div class="swatch-grid"><ColorSwatch v-for="c in brand" :key="c.token" v-bind="c" /></div>
+          <p class="ds-sec-desc">
+            命名对齐 Element（base / light-3·5·7·8·9 / dark-2），竖向按深→浅梯度排列；「≡」标注兼容别名，「专有」为 Element 无对应档。
+          </p>
+
+          <div class="ds-block-title">语义色阶</div>
+          <div class="ramp-grid">
+            <ColorRampCard v-for="k in SEMANTIC" :key="k" :title="SEM_TITLE[k]" :steps="ramp(k)" />
           </div>
-          <div class="card card-pad ds-block">
-            <div class="ds-block-title">功能色（实色 + 浅底对）</div>
-            <div class="swatch-grid"><ColorSwatch v-for="c in functional" :key="c.token" v-bind="c" /></div>
-          </div>
-          <div class="card card-pad ds-block">
-            <div class="ds-block-title">中性灰阶</div>
-            <div class="swatch-grid"><ColorSwatch v-for="c in grays" :key="c.token" v-bind="c" border /></div>
-          </div>
-          <div class="card card-pad ds-block">
-            <div class="ds-block-title">文字 / 表面 / 结构</div>
-            <div class="swatch-grid">
-              <ColorSwatch v-for="c in texts" :key="c.token" v-bind="c" border />
-              <ColorSwatch v-for="c in surfaces" :key="c.token" v-bind="c" />
-            </div>
+
+          <div class="ds-block-title" style="margin-top: 24px">中性 · 文本 / 背景填充 / 边框 / 灰阶</div>
+          <div class="ramp-grid">
+            <ColorRampCard title="文本 Text" :steps="textSteps" bordered />
+            <ColorRampCard title="背景 / 填充 Fill" :steps="fillSteps" bordered />
+            <ColorRampCard title="边框 Border" :steps="borderSteps" bordered />
+            <ColorRampCard title="灰阶 Gray（primitive 调色板）" :steps="graySteps" bordered />
           </div>
         </section>
 
@@ -407,23 +441,15 @@ onBeforeUnmount(() => scrollEl?.removeEventListener('scroll', onScroll))
         <!-- ============ 图表色 ============ -->
         <section id="ds-charts" class="ds-sec">
           <h2 class="ds-sec-title">图表配色（锁定）</h2>
-          <div class="card card-pad ds-block">
-            <div class="ds-block-title">分类 chart-1 ~ chart-8</div>
-            <div class="swatch-grid"><ColorSwatch v-for="c in chartCat" :key="c.token" v-bind="c" /></div>
-          </div>
-          <div class="card card-pad ds-block">
-            <div class="ds-block-title">单色顺序 seq-1 ~ seq-6</div>
-            <div class="swatch-grid"><ColorSwatch v-for="c in chartSeq" :key="c.token" v-bind="c" /></div>
-          </div>
-          <div class="pair-grid">
-            <div class="card card-pad ds-block">
-              <div class="ds-block-title">语义</div>
-              <div class="swatch-grid"><ColorSwatch v-for="c in chartSemantic" :key="c.token" v-bind="c" /></div>
-            </div>
-            <div class="card card-pad ds-block">
-              <div class="ds-block-title">渠道（与标签同色）</div>
-              <div class="swatch-grid"><ColorSwatch v-for="c in chartChannel" :key="c.token" v-bind="c" /></div>
-            </div>
+          <p class="ds-sec-desc">
+            仅供 ECharts；同一维度跨图必须同色。分类循环 chart-1~8，顺序为单色相浅→深，语义/渠道为锁定配色。
+          </p>
+          <div class="ramp-grid">
+            <ColorRampCard title="分类 Categorical（chart-1~8）" :steps="chartCat" />
+            <ColorRampCard title="单色顺序 Sequential（seq-1~6）" :steps="chartSeq" />
+            <ColorRampCard title="语义 Semantic" :steps="chartSemantic" />
+            <ColorRampCard title="渠道 Channel（与标签同色）" :steps="chartChannel" />
+            <ColorRampCard title="辅助 Auxiliary" :steps="chartAux" bordered />
           </div>
         </section>
 
@@ -498,6 +524,17 @@ onBeforeUnmount(() => scrollEl?.removeEventListener('scroll', onScroll))
   color: var(--text-primary);
   margin: 0 0 16px;
 }
+.ds-sec-desc {
+  margin: -8px 0 18px;
+  font: var(--fw-regular) var(--fs-secondary) / 1.6 var(--font-sans);
+  color: var(--text-secondary);
+  max-width: 760px;
+}
+.ramp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
 .ds-block {
   margin-bottom: 16px;
 }
@@ -505,11 +542,6 @@ onBeforeUnmount(() => scrollEl?.removeEventListener('scroll', onScroll))
   font: var(--fw-semibold) var(--fs-secondary) / 1 var(--font-sans);
   color: var(--text-secondary);
   margin-bottom: 14px;
-}
-.swatch-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 16px;
 }
 .demo-rows {
   display: flex;

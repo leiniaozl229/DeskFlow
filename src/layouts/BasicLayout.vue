@@ -68,14 +68,6 @@ function go(name: string) {
         <span>{{ it.label }}</span>
       </div>
 
-      <div class="sidebar-spacer" />
-      <div class="sidebar-foot">
-        <DsAvatar :name="app.user.name" :color="app.user.color" :size="34" />
-        <div style="min-width: 0">
-          <div class="user-name" style="font-size: 13px">{{ app.user.name }}</div>
-          <div class="user-role">{{ app.user.role }}</div>
-        </div>
-      </div>
     </aside>
 
     <!-- Main -->
@@ -211,17 +203,6 @@ function go(name: string) {
 }
 .nav-item.is-active .nav-badge {
   background: var(--color-primary);
-}
-.sidebar-spacer {
-  flex: 1;
-}
-.sidebar-foot {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px;
-  border-radius: var(--radius-md);
-  background: var(--bg-subtle);
 }
 .user-name {
   font: var(--fw-semibold) var(--fs-body) / 1 var(--font-sans);
