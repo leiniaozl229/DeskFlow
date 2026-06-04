@@ -6,7 +6,9 @@ import Components from 'unplugin-vue-components/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 
 // https://vite.dev/config/
-export default defineConfig({
+// 构建时 base 指向 GitHub Pages 子路径 /DeskFlow/；开发时为根 /
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? '/DeskFlow/' : '/',
   plugins: [
     vue(),
     // 自动按需引入 Element Plus 组件与 API（不要手动逐个 import）
@@ -38,4 +40,4 @@ export default defineConfig({
     port: 5173,
     open: false,
   },
-})
+}))
