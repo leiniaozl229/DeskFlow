@@ -28,10 +28,13 @@
   opacity: 0;
 }
 
-/* 抽屉 body 去内边距（详情自带内部留白） */
+/* 抽屉 body：flex 列且不滚动，把确定高度传给详情内部面板（对话区 / AI 区各自内部滚动）*/
 .detail-drawer .el-drawer__body {
   padding: 0;
   background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 .detail-drawer .el-drawer__header {
   display: none;

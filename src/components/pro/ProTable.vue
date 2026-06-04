@@ -199,7 +199,7 @@ defineExpose({ reload: load, clearSelection })
   display: inline-block;
   height: 12px;
   width: 60%;
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--gray-100) 37%, var(--bg-subtle) 63%);
   background-size: 400% 100%;
   animation: sk-shimmer 1.3s ease infinite;
@@ -207,7 +207,7 @@ defineExpose({ reload: load, clearSelection })
 .sk-box {
   width: 18px;
   height: 18px;
-  border-radius: 5px;
+  border-radius: var(--radius-xs);
 }
 @keyframes sk-shimmer {
   0% {

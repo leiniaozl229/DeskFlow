@@ -53,7 +53,7 @@ async function request(query: { page: number; pageSize: number } & Record<string
         <span class="tag tag-neutral">{{ row.category }}</span>
       </template>
       <template #cell-cited="{ row }">
-        <span class="ds-num" style="font-weight: 700">{{ row.cited }}</span>
+        <span class="ds-num" style="font-weight: var(--fw-bold)">{{ row.cited }}</span>
       </template>
     </ProTable>
   </PageContainer>
@@ -63,6 +63,6 @@ async function request(query: { page: number; pageSize: number } & Record<string
 .kb-row-title {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-3);
 }
 </style>

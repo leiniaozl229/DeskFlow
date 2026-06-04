@@ -8,7 +8,7 @@ defineProps<{ title?: string; subtitle?: string }>()
     <div class="panel-head">
       <div>
         <div v-if="title" class="panel-title">{{ title }}</div>
-        <div v-if="subtitle" class="page-sub" style="margin-top: 4px">{{ subtitle }}</div>
+        <div v-if="subtitle" class="page-sub" style="margin-top: var(--space-1)">{{ subtitle }}</div>
       </div>
       <div v-if="$slots.tools" class="panel-tools">
         <slot name="tools" />

@@ -59,7 +59,7 @@ function openTicket(id: string) {
             <button :class="{ on: range === '30' }" @click="range = '30'">30 天</button>
           </div>
         </template>
-        <div v-if="data" style="margin: 10px 0 14px">
+        <div v-if="data" style="margin: var(--space-3) 0 var(--space-4)">
           <LineChart
             :labels="data.trend.labels"
             :series="[
@@ -97,7 +97,7 @@ function openTicket(id: string) {
 
     <!-- 我的待办 -->
     <div class="card card-pad">
-      <div class="panel-head" style="margin-bottom: 8px">
+      <div class="panel-head" style="margin-bottom: var(--space-2)">
         <div class="panel-title">我的待办</div>
         <button class="btn btn-text" @click="router.push({ name: 'tickets' })">
           查看全部<DsIcon name="chevron-right" :size="16" />
@@ -134,7 +134,7 @@ function openTicket(id: string) {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 8px;
+  margin-top: var(--space-2);
 }
 .donut-ring {
   position: relative;
@@ -151,44 +151,44 @@ function openTicket(id: string) {
   pointer-events: none;
 }
 .donut-total {
-  font-size: 28px;
-  font-weight: 800;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-extrabold);
   color: var(--text-primary);
 }
 .donut-label {
-  font-size: 12px;
+  font-size: var(--fs-caption);
   color: var(--text-secondary);
 }
 .donut-legend {
   width: 100%;
-  margin-top: 18px;
+  margin-top: var(--space-5);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-3);
 }
 .donut-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-3);
 }
 .donut-row .sw {
   width: 10px;
   height: 10px;
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
 }
 .donut-name {
-  font-size: 13px;
+  font-size: var(--fs-secondary);
   color: var(--text-primary);
-  font-weight: 500;
+  font-weight: var(--fw-medium);
 }
 .donut-val {
   margin-left: auto;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: var(--fs-secondary);
+  font-weight: var(--fw-bold);
   color: var(--text-primary);
 }
 .donut-pct {
-  font-size: 12px;
+  font-size: var(--fs-caption);
   color: var(--text-placeholder);
   width: 40px;
   text-align: right;

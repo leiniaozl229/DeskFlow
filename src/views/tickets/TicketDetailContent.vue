@@ -88,7 +88,7 @@ function resolveTicket() {
     <!-- header -->
     <div class="detail-top">
       <span class="back-btn" @click="emit('back')"><DsIcon name="arrow-left" :size="16" />返回列表</span>
-      <span class="ds-num" style="font-weight: 700; color: var(--text-secondary)">#{{ ticket.id }}</span>
+      <span class="ds-num" style="font-weight: var(--fw-bold); color: var(--text-secondary)">#{{ ticket.id }}</span>
       <span class="detail-title">{{ ticket.title }}</span>
       <DsTag :priority="ticket.priority" />
       <DsTag :status="ticket.status" />
@@ -143,21 +143,21 @@ function resolveTicket() {
             <div class="cust-meta">VIP 客户 · 注册 2 年</div>
           </div>
         </div>
-        <div style="display: flex; gap: 8px; margin-bottom: 4px">
+        <div style="display: flex; gap: var(--space-2); margin-bottom: var(--space-1)">
           <DsTag square cls="tag-primary">VIP</DsTag>
           <DsTag square cls="tag-success">已实名</DsTag>
         </div>
 
         <div class="info-section">
           <div class="info-row"><span class="info-key">联系电话</span><span class="info-val ds-num">138****6420</span></div>
-          <div class="info-row"><span class="info-key">邮箱</span><span class="info-val" style="font-size: 13px">lin****@qq.com</span></div>
+          <div class="info-row"><span class="info-key">邮箱</span><span class="info-val" style="font-size: var(--fs-secondary)">lin****@qq.com</span></div>
           <div class="info-row"><span class="info-key">历史工单</span><span class="info-val ds-num">14 单</span></div>
           <div class="info-row"><span class="info-key">满意度</span><span class="info-val" style="color: var(--color-warning)">★★★★★</span></div>
         </div>
 
         <div class="info-section">
-          <div class="info-row" style="margin-bottom: 2px">
-            <span class="panel-title" style="font-size: 14px">工单信息</span>
+          <div class="info-row" style="margin-bottom: var(--space-1)">
+            <span class="panel-title" style="font-size: var(--fs-body)">工单信息</span>
             <span class="info-edit"><DsIcon name="pencil" :size="14" /> 编辑</span>
           </div>
           <div class="info-row"><span class="info-key">优先级</span><span class="info-val"><DsTag :priority="ticket.priority" /></span></div>
@@ -172,7 +172,7 @@ function resolveTicket() {
             <span class="info-key">SLA 剩余</span>
             <span class="info-val ds-num" style="color: var(--color-warning)">{{ ticket.slaState !== 'done' ? ticket.sla : '—' }}</span>
           </div>
-          <div class="info-row"><span class="info-key">创建时间</span><span class="info-val ds-num" style="font-size: 13px">{{ ticket.createdAt }}</span></div>
+          <div class="info-row"><span class="info-key">创建时间</span><span class="info-val ds-num" style="font-size: var(--fs-secondary)">{{ ticket.createdAt }}</span></div>
         </div>
       </div>
 
@@ -236,13 +236,33 @@ function resolveTicket() {
 <style scoped>
 .content {
   flex: 1;
-  overflow-y: auto;
-  padding: 24px;
+  min-height: 0;
   height: 100%;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+/* 详情区撑满容器（路由页有顶栏、抽屉无顶栏，统一靠 flex，不再视口减顶栏硬算）*/
+.detail-grid {
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch; /* 覆盖 base 的 start：让三栏卡片填满行高，由内部滚动 */
+}
+.conv {
+  height: auto; /* 由 grid 行高撑满，覆盖 base 的 calc(100vh …) */
+}
+.info-card {
+  align-self: start; /* 信息卡保持自然高度、顶部对齐 */
+}
+.ai-card {
+  display: flex;
+  flex-direction: column;
 }
 .detail-title {
-  font-size: 18px;
-  font-weight: 700;
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-bold);
   color: var(--text-primary);
   flex: 1;
   overflow: hidden;
@@ -250,33 +270,34 @@ function resolveTicket() {
   white-space: nowrap;
 }
 .ai-body {
-  max-height: calc(100vh - 60px - 48px - 200px);
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
 }
 .ai-sep {
   height: 1px;
   background: var(--divider);
-  margin: 4px 0;
+  margin: var(--space-1) 0;
 }
 .ai-loading {
-  padding: 20px 0;
+  padding: var(--space-5) 0;
   text-align: center;
   color: var(--text-placeholder);
-  font-size: 13px;
+  font-size: var(--fs-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--space-2);
 }
 .ai-error {
-  padding: 16px 0;
+  padding: var(--space-4) 0;
   text-align: center;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: var(--fs-secondary);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-3);
 }
 .spin {
   animation: spin 0.9s linear infinite;

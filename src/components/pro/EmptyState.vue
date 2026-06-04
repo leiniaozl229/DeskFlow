@@ -23,7 +23,7 @@ withDefaults(
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 56px 24px;
+  padding: var(--space-12) var(--space-6);
   text-align: center;
 }
 .empty-glyph {
@@ -35,19 +35,19 @@ withDefaults(
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 16px;
+  margin-bottom: var(--space-4);
 }
 .empty-title {
   font: var(--fw-semibold) var(--fs-body-lg) / 1.4 var(--font-sans);
   color: var(--text-primary);
 }
 .empty-desc {
-  margin-top: 6px;
+  margin-top: var(--space-2);
   font: var(--fw-regular) var(--fs-secondary) / 1.5 var(--font-sans);
   color: var(--text-secondary);
   max-width: 320px;
 }
 .empty-action {
-  margin-top: 18px;
+  margin-top: var(--space-5);
 }
 </style>

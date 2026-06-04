@@ -23,7 +23,7 @@ defineProps<{ title?: string; subtitle?: string }>()
 .content {
   flex: 1;
   overflow-y: auto;
-  padding: 24px;
+  padding: var(--space-6);
   height: 100%;
 }
 </style>

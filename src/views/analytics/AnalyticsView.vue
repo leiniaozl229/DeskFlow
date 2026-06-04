@@ -183,7 +183,7 @@ const pieOption = computed(() => {
 .analytics-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  gap: var(--space-4);
 }
 .span-2 {
   grid-column: span 1;
@@ -191,21 +191,21 @@ const pieOption = computed(() => {
 .rank-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-top: 6px;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
 }
 .rank-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
 }
 .rank-no {
   width: 22px;
   height: 22px;
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--bg-subtle);
   color: var(--text-secondary);
-  font: var(--fw-bold) 12px / 22px var(--font-num);
+  font: var(--fw-bold) var(--fs-caption) / 22px var(--font-num);
   text-align: center;
   flex-shrink: 0;
 }
@@ -214,8 +214,8 @@ const pieOption = computed(() => {
   color: var(--color-primary);
 }
 .rank-name {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--fs-secondary);
+  font-weight: var(--fw-semibold);
   color: var(--text-primary);
   width: 48px;
   flex-shrink: 0;
@@ -233,8 +233,8 @@ const pieOption = computed(() => {
   background: linear-gradient(90deg, var(--chart-seq-4), var(--color-primary));
 }
 .rank-val {
-  font-size: 13px;
-  font-weight: 700;
+  font-size: var(--fs-secondary);
+  font-weight: var(--fw-bold);
   color: var(--text-primary);
   width: 48px;
   text-align: right;

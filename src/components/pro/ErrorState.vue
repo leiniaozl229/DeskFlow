@@ -14,7 +14,7 @@ const emit = defineEmits<{ retry: [] }>()
     <div class="error-glyph"><DsIcon name="alert-triangle" :size="30" /></div>
     <div class="error-title">{{ title }}</div>
     <div class="error-desc">{{ desc }}</div>
-    <button class="btn btn-secondary" style="margin-top: 18px" @click="emit('retry')">
+    <button class="btn btn-secondary" style="margin-top: var(--space-5)" @click="emit('retry')">
       <DsIcon name="refresh-cw" :size="16" />重试
     </button>
   </div>
@@ -26,7 +26,7 @@ const emit = defineEmits<{ retry: [] }>()
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 56px 24px;
+  padding: var(--space-12) var(--space-6);
   text-align: center;
 }
 .error-glyph {
@@ -38,14 +38,14 @@ const emit = defineEmits<{ retry: [] }>()
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 16px;
+  margin-bottom: var(--space-4);
 }
 .error-title {
   font: var(--fw-semibold) var(--fs-body-lg) / 1.4 var(--font-sans);
   color: var(--text-primary);
 }
 .error-desc {
-  margin-top: 6px;
+  margin-top: var(--space-2);
   font: var(--fw-regular) var(--fs-secondary) / 1.5 var(--font-sans);
   color: var(--text-secondary);
   max-width: 320px;

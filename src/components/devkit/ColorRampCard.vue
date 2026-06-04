@@ -44,17 +44,17 @@ function val(token: string): string {
 .ramp-title {
   font: var(--fw-semibold) var(--fs-secondary) / 1 var(--font-sans);
   color: var(--text-primary);
-  margin-bottom: 14px;
+  margin-bottom: var(--space-4);
 }
 .ramp-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 .ramp-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-3);
 }
 .ramp-chip {
   width: 26px;
@@ -71,7 +71,7 @@ function val(token: string): string {
 }
 .ramp-token {
   display: block;
-  font: 11px / 1.3 var(--font-num);
+  font: var(--fs-caption)/ 1.3 var(--font-num);
   color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
@@ -80,24 +80,24 @@ function val(token: string): string {
 .ramp-sub {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 2px;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
 }
 .ramp-val {
-  font: 10px / 1 var(--font-num);
+  font: var(--fs-caption)/ 1 var(--font-num);
   color: var(--text-placeholder);
   text-transform: uppercase;
 }
 .ramp-badge {
-  font: 10px / 1 var(--font-sans);
+  font: var(--fs-caption)/ 1 var(--font-sans);
   color: var(--text-secondary);
   background: var(--bg-subtle);
   border-radius: var(--radius-xs);
-  padding: 2px 5px;
+  padding: var(--space-1) var(--space-1);
   white-space: nowrap;
 }
 .ramp-badge code {
-  font: 10px / 1 var(--font-num);
+  font: var(--fs-caption)/ 1 var(--font-num);
 }
 .ramp-badge.note {
   background: var(--color-primary-bg);

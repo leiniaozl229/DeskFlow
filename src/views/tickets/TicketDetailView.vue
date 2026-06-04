@@ -33,6 +33,6 @@ function back() {
 <style scoped>
 .content {
   flex: 1;
-  padding: 24px;
+  padding: var(--space-6);
 }
 </style>

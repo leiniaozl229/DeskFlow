@@ -97,7 +97,7 @@ function onBatch(action: string, clear: () => void) {
       </template>
 
       <template #cell-id="{ row }">
-        <span class="ds-num" style="font-weight: 600">#{{ row.id }}</span>
+        <span class="ds-num" style="font-weight: var(--fw-semibold)">#{{ row.id }}</span>
       </template>
       <template #cell-title="{ row }">
         <span class="row-link" @click.stop="openTicket(row)">{{ row.title }}</span>
@@ -114,7 +114,7 @@ function onBatch(action: string, clear: () => void) {
         <span :style="{ color: row.owner === '—' ? 'var(--text-placeholder)' : 'var(--text-primary)' }">{{ row.owner }}</span>
       </template>
       <template #cell-sla="{ row }">
-        <span class="ds-num" style="font-weight: 700" :style="{ color: slaColor(row.slaState) }">
+        <span class="ds-num" style="font-weight: var(--fw-bold)" :style="{ color: slaColor(row.slaState) }">
           {{ row.slaState !== 'done' ? row.sla : '—' }}
         </span>
       </template>

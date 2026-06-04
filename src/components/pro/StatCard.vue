@@ -23,7 +23,7 @@ const deltaIcon = computed(() => (props.metric.deltaDir === 'down' ? 'arrow-down
     </div>
     <div class="metric-label">{{ metric.label }}</div>
     <div class="metric-value ds-metric">
-      {{ metric.value }}<span v-if="metric.unit" style="font-size: 20px; margin-left: 1px">{{ metric.unit }}</span>
+      {{ metric.value }}<span v-if="metric.unit" style="font-size: var(--fs-h3); margin-left: var(--space-1)">{{ metric.unit }}</span>
     </div>
     <div class="metric-delta" :class="deltaCls">
       <DsIcon :name="deltaIcon" :size="14" />

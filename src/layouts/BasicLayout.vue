@@ -76,7 +76,7 @@ function go(name: string) {
         <div class="topsearch">
           <label class="input input-search" style="position: relative">
             <span class="input-affix" style="position: absolute; left: 12px"><DsIcon name="search" :size="18" /></span>
-            <input style="padding-left: 24px" placeholder="搜索工单号、客户或关键词" />
+            <input style="padding-left: var(--space-6)" placeholder="搜索工单号、客户或关键词" />
             <kbd class="kbd">⌘K</kbd>
           </label>
         </div>
@@ -119,20 +119,20 @@ function go(name: string) {
   border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  padding: 18px 14px;
-  gap: 4px;
+  padding: var(--space-5) var(--space-4);
+  gap: var(--space-1);
   overflow-y: auto;
 }
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 8px 18px;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-5);
 }
 .brand-mark {
   width: 34px;
   height: 34px;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   flex-shrink: 0;
   background: var(--gradient-brand);
   display: flex;
@@ -142,28 +142,28 @@ function go(name: string) {
   box-shadow: var(--brand-glow);
 }
 .brand-name {
-  font: var(--fw-extrabold) 18px / 1 var(--font-sans);
+  font: var(--fw-extrabold) var(--fs-h4) / 1 var(--font-sans);
   color: var(--text-primary);
   letter-spacing: -0.01em;
 }
 .brand-sub {
-  font: var(--fw-medium) 11px / 1 var(--font-sans);
+  font: var(--fw-medium) var(--fs-caption) / 1 var(--font-sans);
   color: var(--text-placeholder);
-  margin-top: 3px;
+  margin-top: var(--space-1);
 }
 .nav-group-label {
-  font: var(--fw-semibold) 11px / 1 var(--font-sans);
+  font: var(--fw-semibold) var(--fs-caption) / 1 var(--font-sans);
   color: var(--text-placeholder);
-  padding: 14px 10px 8px;
+  padding: var(--space-4) var(--space-3) var(--space-2);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 .nav-item {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: var(--space-3);
   height: 40px;
-  padding: 0 11px;
+  padding: 0 var(--space-3);
   border-radius: var(--radius-md);
   color: var(--text-secondary);
   cursor: pointer;
@@ -180,25 +180,15 @@ function go(name: string) {
   color: var(--color-primary);
   font-weight: var(--fw-semibold);
 }
-.nav-item.is-active::before {
-  content: '';
-  position: absolute;
-  left: -14px;
-  top: 9px;
-  bottom: 9px;
-  width: 3px;
-  border-radius: 0 3px 3px 0;
-  background: var(--color-primary);
-}
 .nav-badge {
   margin-left: auto;
   height: 19px;
   min-width: 19px;
-  padding: 0 6px;
+  padding: 0 var(--space-2);
   border-radius: 999px;
   background: var(--color-danger);
   color: var(--text-inverse);
-  font: var(--fw-bold) 11px / 19px var(--font-num);
+  font: var(--fw-bold) var(--fs-caption) / 19px var(--font-num);
   text-align: center;
 }
 .nav-item.is-active .nav-badge {
@@ -209,9 +199,9 @@ function go(name: string) {
   color: var(--text-primary);
 }
 .user-role {
-  font: 11px / 1 var(--font-sans);
+  font: var(--fs-caption)/ 1 var(--font-sans);
   color: var(--text-placeholder);
-  margin-top: 3px;
+  margin-top: var(--space-1);
 }
 
 .main {
@@ -227,8 +217,8 @@ function go(name: string) {
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 0 24px;
+  gap: var(--space-4);
+  padding: 0 var(--space-6);
 }
 .topsearch {
   width: 320px;
@@ -244,31 +234,31 @@ function go(name: string) {
 }
 .kbd {
   margin-left: auto;
-  font-size: 11px;
+  font-size: var(--fs-caption);
   color: var(--text-placeholder);
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  padding: var(--space-1) var(--space-2);
   font-family: var(--font-num);
 }
 .top-actions {
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-2);
 }
 .top-sep {
   width: 1px;
   height: 24px;
   background: var(--divider);
-  margin: 0 6px;
+  margin: 0 var(--space-2);
 }
 .user-chip {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 4px 8px 4px 4px;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-1);
   border-radius: var(--radius-pill);
   cursor: pointer;
   transition: background 0.14s ease;

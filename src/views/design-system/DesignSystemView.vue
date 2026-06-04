@@ -231,7 +231,7 @@ onBeforeUnmount(() => scrollEl?.removeEventListener('scroll', onScroll))
             <ColorRampCard v-for="k in SEMANTIC" :key="k" :title="SEM_TITLE[k]" :steps="ramp(k)" />
           </div>
 
-          <div class="ds-block-title" style="margin-top: 24px">中性 · 文本 / 背景填充 / 边框 / 灰阶</div>
+          <div class="ds-block-title" style="margin-top: var(--space-6)">中性 · 文本 / 背景填充 / 边框 / 灰阶</div>
           <div class="ramp-grid">
             <ColorRampCard title="文本 Text" :steps="textSteps" bordered />
             <ColorRampCard title="背景 / 填充 Fill" :steps="fillSteps" bordered />
@@ -249,7 +249,7 @@ onBeforeUnmount(() => scrollEl?.removeEventListener('scroll', onScroll))
               <code class="type-token">.{{ t.cls }} · {{ t.token }}</code>
             </div>
             <div class="type-row" style="border: none">
-              <span class="ds-metric">2,486<span style="font-size: 20px">%</span></span>
+              <span class="ds-metric">2,486<span style="font-size: var(--fs-h3)">%</span></span>
               <code class="type-token">.ds-metric · 等宽数字 / 指标专用</code>
             </div>
           </div>
@@ -338,7 +338,7 @@ onBeforeUnmount(() => scrollEl?.removeEventListener('scroll', onScroll))
           <div class="pair-grid">
             <div class="card card-pad">
               <div class="ds-block-title">优先级 → 颜色（绑定）</div>
-              <div class="demo-row" style="margin-bottom: 14px">
+              <div class="demo-row" style="margin-bottom: var(--space-4)">
                 <DsTag v-for="p in priorities" :key="p" :priority="p" />
               </div>
               <table class="map-table">
@@ -347,7 +347,7 @@ onBeforeUnmount(() => scrollEl?.removeEventListener('scroll', onScroll))
             </div>
             <div class="card card-pad">
               <div class="ds-block-title">状态 → 颜色（绑定）</div>
-              <div class="demo-row" style="margin-bottom: 14px">
+              <div class="demo-row" style="margin-bottom: var(--space-4)">
                 <DsTag v-for="s in statuses" :key="s" :status="s" />
               </div>
               <table class="map-table">
@@ -356,7 +356,7 @@ onBeforeUnmount(() => scrollEl?.removeEventListener('scroll', onScroll))
             </div>
             <div class="card card-pad">
               <div class="ds-block-title">渠道 → 图标 + 锁定色</div>
-              <div class="demo-row" style="margin-bottom: 14px"><DsChannel v-for="c in channels" :key="c" :ch="c" /></div>
+              <div class="demo-row" style="margin-bottom: var(--space-4)"><DsChannel v-for="c in channels" :key="c" :ch="c" /></div>
               <table class="map-table">
                 <tr v-for="c in channels" :key="c"><td><DsChannel :ch="c" /></td><td><code>{{ c }}</code></td><td class="muted">{{ CHANNEL[c].icon }}</td></tr>
               </table>
@@ -370,11 +370,11 @@ onBeforeUnmount(() => scrollEl?.removeEventListener('scroll', onScroll))
                 <DsTag square cls="tag-primary">VIP</DsTag>
                 <DsTag square cls="tag-success">已实名</DsTag>
               </div>
-              <div class="ds-block-title" style="margin-top: 18px">SLA 倒计时配色</div>
+              <div class="ds-block-title" style="margin-top: var(--space-5)">SLA 倒计时配色</div>
               <div class="demo-row">
-                <span class="ds-num" style="font-weight: 700; color: var(--color-success)">剩余 05:42:10</span>
-                <span class="ds-num" style="font-weight: 700; color: var(--color-warning)">剩余 02:14:30</span>
-                <span class="ds-num" style="font-weight: 700; color: var(--color-danger)">已超时 00:42</span>
+                <span class="ds-num" style="font-weight: var(--fw-bold); color: var(--color-success)">剩余 05:42:10</span>
+                <span class="ds-num" style="font-weight: var(--fw-bold); color: var(--color-warning)">剩余 02:14:30</span>
+                <span class="ds-num" style="font-weight: var(--fw-bold); color: var(--color-danger)">已超时 00:42</span>
               </div>
             </div>
           </div>
@@ -383,7 +383,7 @@ onBeforeUnmount(() => scrollEl?.removeEventListener('scroll', onScroll))
         <!-- ============ 表格 / 步骤 / 头像 ============ -->
         <section id="ds-data" class="ds-sec">
           <h2 class="ds-sec-title">表格 · 步骤条 · 头像</h2>
-          <div class="card table-wrap" style="margin-bottom: 16px">
+          <div class="card table-wrap" style="margin-bottom: var(--space-4)">
             <table class="table">
               <thead><tr><th>工单号</th><th>客户</th><th>渠道</th><th>优先级</th><th>状态</th></tr></thead>
               <tbody>
@@ -414,7 +414,7 @@ onBeforeUnmount(() => scrollEl?.removeEventListener('scroll', onScroll))
         <section id="ds-pro" class="ds-sec">
           <h2 class="ds-sec-title">Pro 业务组件</h2>
           <div class="ds-block-title">StatCard 指标卡</div>
-          <div class="metric-row" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 20px">
+          <div class="metric-row" style="grid-template-columns: repeat(3, 1fr); margin-bottom: var(--space-5)">
             <StatCard v-for="m in METRICS.slice(0, 3)" :key="m.key" :metric="m" />
           </div>
           <div class="ds-block-title">ChartCard + 折线</div>
@@ -430,7 +430,7 @@ onBeforeUnmount(() => scrollEl?.removeEventListener('scroll', onScroll))
             <div class="card"><EmptyState title="暂无待办" desc="喝杯咖啡，休息一下 ☕"><button class="btn btn-primary">新建工单</button></EmptyState></div>
             <div class="card"><ErrorState /></div>
           </div>
-          <div class="card card-pad" style="margin-top: 16px">
+          <div class="card card-pad" style="margin-top: var(--space-4)">
             <div class="ds-block-title">骨架屏（加载态）</div>
             <div class="sk-demo">
               <span class="sk" style="width: 30%" /><span class="sk" style="width: 80%" /><span class="sk" style="width: 60%" />
@@ -473,7 +473,7 @@ onBeforeUnmount(() => scrollEl?.removeEventListener('scroll', onScroll))
 .ds-layout {
   display: grid;
   grid-template-columns: 172px 1fr;
-  gap: 24px;
+  gap: var(--space-6);
   align-items: start;
 }
 .ds-menu {
@@ -481,8 +481,8 @@ onBeforeUnmount(() => scrollEl?.removeEventListener('scroll', onScroll))
   top: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 6px;
+  gap: var(--space-1);
+  padding: var(--space-2);
   background: var(--bg-card);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
@@ -492,7 +492,7 @@ onBeforeUnmount(() => scrollEl?.removeEventListener('scroll', onScroll))
   border: none;
   background: transparent;
   height: 36px;
-  padding: 0 12px;
+  padding: 0 var(--space-3);
   border-radius: var(--radius-sm);
   font: var(--fw-medium) var(--fs-secondary) / 1 var(--font-sans);
   color: var(--text-secondary);
@@ -516,16 +516,16 @@ onBeforeUnmount(() => scrollEl?.removeEventListener('scroll', onScroll))
 }
 
 .ds-sec {
-  margin-bottom: 40px;
-  scroll-margin-top: 16px;
+  margin-bottom: var(--space-10);
+  scroll-margin-top: var(--space-4);
 }
 .ds-sec-title {
   font: var(--fw-bold) var(--fs-h3) / 1.3 var(--font-sans);
   color: var(--text-primary);
-  margin: 0 0 16px;
+  margin: 0 0 var(--space-4);
 }
 .ds-sec-desc {
-  margin: -8px 0 18px;
+  margin: -8px 0 var(--space-5);
   font: var(--fw-regular) var(--fs-secondary) / 1.6 var(--font-sans);
   color: var(--text-secondary);
   max-width: 760px;
@@ -533,26 +533,26 @@ onBeforeUnmount(() => scrollEl?.removeEventListener('scroll', onScroll))
 .ramp-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
+  gap: var(--space-4);
 }
 .ds-block {
-  margin-bottom: 16px;
+  margin-bottom: var(--space-4);
 }
 .ds-block-title {
   font: var(--fw-semibold) var(--fs-secondary) / 1 var(--font-sans);
   color: var(--text-secondary);
-  margin-bottom: 14px;
+  margin-bottom: var(--space-4);
 }
 .demo-rows {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-4);
 }
 .demo-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 /* type */
@@ -560,12 +560,12 @@ onBeforeUnmount(() => scrollEl?.removeEventListener('scroll', onScroll))
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 16px;
-  padding: 14px 0;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
   border-bottom: 1px solid var(--divider);
 }
 .type-token {
-  font: 12px / 1 var(--font-num);
+  font: var(--fs-caption)/ 1 var(--font-num);
   color: var(--text-placeholder);
   flex-shrink: 0;
 }
@@ -574,41 +574,41 @@ onBeforeUnmount(() => scrollEl?.removeEventListener('scroll', onScroll))
 .triple-grid {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: 16px;
+  gap: var(--space-4);
 }
 .space-row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 6px 0;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
 }
 .space-bar {
   height: 16px;
   background: var(--color-primary);
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   flex-shrink: 0;
 }
 .space-token {
-  font: 12px / 1 var(--font-num);
+  font: var(--fs-caption)/ 1 var(--font-num);
   color: var(--text-secondary);
 }
 .space-px {
   margin-left: auto;
-  font-size: 12px;
+  font-size: var(--fs-caption);
   color: var(--text-placeholder);
 }
 .radius-grid,
 .shadow-grid {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: 16px;
+  gap: var(--space-4);
 }
 .radius-item,
 .shadow-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
 }
 .radius-box {
   width: 100%;
@@ -627,22 +627,22 @@ onBeforeUnmount(() => scrollEl?.removeEventListener('scroll', onScroll))
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: var(--space-5);
 }
 
 /* maps */
 .pair-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: var(--space-4);
 }
 .map-table {
   width: 100%;
   border-collapse: collapse;
 }
 .map-table td {
-  padding: 6px 8px 6px 0;
-  font: 12px / 1 var(--font-num);
+  padding: var(--space-2) var(--space-2) var(--space-2) 0;
+  font: var(--fs-caption)/ 1 var(--font-num);
 }
 .map-table code {
   color: var(--text-secondary);
@@ -652,12 +652,12 @@ onBeforeUnmount(() => scrollEl?.removeEventListener('scroll', onScroll))
 .sk-demo {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
 }
 .sk {
   display: inline-block;
   height: 12px;
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--gray-100) 37%, var(--bg-subtle) 63%);
   background-size: 400% 100%;
   animation: sk-shimmer 1.3s ease infinite;
@@ -671,13 +671,13 @@ onBeforeUnmount(() => scrollEl?.removeEventListener('scroll', onScroll))
 .icon-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: 8px;
+  gap: var(--space-2);
 }
 .icon-cell {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px;
+  gap: var(--space-2);
+  padding: var(--space-3);
   border-radius: var(--radius-sm);
   color: var(--text-secondary);
 }
@@ -685,7 +685,7 @@ onBeforeUnmount(() => scrollEl?.removeEventListener('scroll', onScroll))
   background: var(--bg-subtle);
 }
 .icon-cell code {
-  font-size: 11px;
+  font-size: var(--fs-caption);
   color: var(--text-placeholder);
 }
 

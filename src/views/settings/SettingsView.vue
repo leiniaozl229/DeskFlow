@@ -93,7 +93,7 @@ function removeTag(t: string) {
         <ProTable :columns="memberColumns" :request="membersRequest">
           <template #cell-name="{ row }">
             <div class="cell-cust">
-              <DsAvatar :name="row.name" :color="avFor(row.name)" :size="28" /><span style="font-weight: 600">{{ row.name }}</span>
+              <DsAvatar :name="row.name" :color="avFor(row.name)" :size="28" /><span style="font-weight: var(--fw-semibold)">{{ row.name }}</span>
             </div>
           </template>
           <template #cell-status="{ row }">
@@ -101,7 +101,7 @@ function removeTag(t: string) {
               <span class="dot" />{{ STATUS_MAP[row.status as Member['status']].label }}
             </span>
           </template>
-          <template #cell-handled="{ row }"><span class="ds-num" style="font-weight: 700">{{ row.handled }}</span></template>
+          <template #cell-handled="{ row }"><span class="ds-num" style="font-weight: var(--fw-bold)">{{ row.handled }}</span></template>
           <template #cell-actions="{ row }">
             <button class="btn btn-text btn-sm" @click.stop="editMember(row)"><DsIcon name="pencil" :size="14" />编辑</button>
           </template>
@@ -112,7 +112,7 @@ function removeTag(t: string) {
       <el-tab-pane label="SLA 规则" name="sla">
         <div class="card card-pad" style="max-width: 680px">
           <ProForm v-model="slaForm" :schema="slaSchema" />
-          <div style="margin-top: 8px">
+          <div style="margin-top: var(--space-2)">
             <button class="btn btn-primary" @click="saveSla"><DsIcon name="check" :size="16" />保存规则</button>
           </div>
         </div>
@@ -152,15 +152,19 @@ function removeTag(t: string) {
 .settings-tabs {
   margin-top: -8px;
 }
+/* Element 的 tabs 内容区默认 overflow:hidden，会裁掉卡片的柔和阴影；放开它 */
+.settings-tabs :deep(.el-tabs__content) {
+  overflow: visible;
+}
 .tag-pool {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
 }
 .tag-edit {
   height: 28px;
-  gap: 6px;
+  gap: var(--space-2);
 }
 .tag-x {
   cursor: pointer;
@@ -171,12 +175,12 @@ function removeTag(t: string) {
 }
 .tag-add {
   display: flex;
-  gap: 10px;
+  gap: var(--space-3);
   align-items: center;
 }
 :deep(.el-dialog__footer) {
   display: flex;
-  gap: 10px;
+  gap: var(--space-3);
   justify-content: flex-end;
 }
 </style>
