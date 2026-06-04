@@ -274,6 +274,10 @@ function resolveTicket() {
   min-height: 0;
   overflow-y: auto;
 }
+/* AI 面板为 flex 纵向列，禁止子项被压缩（否则整宽按钮等会被压扁），保持自然高度、由面板内部滚动 */
+.ai-body > * {
+  flex-shrink: 0;
+}
 .ai-sep {
   height: 1px;
   background: var(--divider);
