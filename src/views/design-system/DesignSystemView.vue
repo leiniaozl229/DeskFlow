@@ -105,34 +105,34 @@ const chartAux: RampStep[] = [
 ]
 
 const typeScale = [
-  { cls: 'ds-h1', name: 'H1 / 标题1', token: '--fs-h1 · 30 / 800' },
-  { cls: 'ds-h2', name: 'H2 / 页面标题', token: '--fs-h2 · 24 / 700' },
-  { cls: 'ds-h3', name: 'H3', token: '--fs-h3 · 20 / 700' },
-  { cls: 'ds-h4', name: 'H4 / 卡片标题', token: '--fs-h4 · 18 / 600' },
-  { cls: 'ds-body-strong', name: '正文 加强', token: '--fs-body · 14 / 600' },
-  { cls: 'ds-body', name: '正文', token: '--fs-body · 14 / 400' },
-  { cls: 'ds-secondary', name: '次要文字', token: '--fs-secondary · 13' },
-  { cls: 'ds-caption', name: '辅助说明', token: '--fs-caption · 12' },
+  { cls: 'ds-h1', name: 'H1 / 标题1', token: '--fs-h1 · 26 / 800' },
+  { cls: 'ds-h2', name: 'H2 / 页面标题', token: '--fs-h2 · 21 / 700' },
+  { cls: 'ds-h3', name: 'H3', token: '--fs-h3 · 18 / 700' },
+  { cls: 'ds-h4', name: 'H4 / 卡片标题', token: '--fs-h4 · 16 / 600' },
+  { cls: 'ds-body-strong', name: '正文 加强', token: '--fs-body · 13 / 600' },
+  { cls: 'ds-body', name: '正文', token: '--fs-body · 13 / 400' },
+  { cls: 'ds-secondary', name: '次要文字', token: '--fs-secondary · 12' },
+  { cls: 'ds-caption', name: '辅助说明', token: '--fs-caption · 11' },
 ]
 
 const spacing = [
   { token: '--space-1', px: 4 },
-  { token: '--space-2', px: 8 },
-  { token: '--space-3', px: 12 },
-  { token: '--space-4', px: 16 },
-  { token: '--space-5', px: 20 },
-  { token: '--space-6', px: 24 },
-  { token: '--space-8', px: 32 },
-  { token: '--space-10', px: 40 },
-  { token: '--space-12', px: 48 },
-  { token: '--space-16', px: 64 },
+  { token: '--space-2', px: 6 },
+  { token: '--space-3', px: 10 },
+  { token: '--space-4', px: 12 },
+  { token: '--space-5', px: 16 },
+  { token: '--space-6', px: 20 },
+  { token: '--space-8', px: 26 },
+  { token: '--space-10', px: 32 },
+  { token: '--space-12', px: 40 },
+  { token: '--space-16', px: 52 },
 ]
 const radii = [
-  { token: '--radius-xs', label: 'xs · 6' },
-  { token: '--radius-sm', label: 'sm · 8' },
-  { token: '--radius-md', label: 'md · 12' },
-  { token: '--radius-lg', label: 'lg · 16' },
-  { token: '--radius-xl', label: 'xl · 20' },
+  { token: '--radius-xs', label: 'xs · 2' },
+  { token: '--radius-sm', label: 'sm · 3' },
+  { token: '--radius-md', label: 'md · 4' },
+  { token: '--radius-lg', label: 'lg · 6' },
+  { token: '--radius-xl', label: 'xl · 8' },
   { token: '--radius-pill', label: 'pill' },
 ]
 const shadows = [
