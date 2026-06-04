@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>设计 → 前端 工作流 · 讲解</title>
+<style>
+  /* ============================================================
+     视觉风格沿用 DeskFlow Design System（token 取自 tokens.scss）
+     幻灯片字阶为演示放大版，配色/圆角/阴影/留白保持设计系统气质
+     ============================================================ */
+  :root {
+    --color-primary: #4e75e3;
+    --color-primary-bg: #edf2fc;
+    --color-primary-dark: #3351b2;
+    --success: #26925c;
+    --warning: #db962f;
+    --danger: #d75950;
+    --info: #2e95c5;
+    --text-primary: #1d2431;
+    --text-secondary: #5d6575;
+    --text-placeholder: #9ca4b0;
+    --border: #e5e7eb;
+    --divider: #eff0f3;
+    --bg-page: #f5f6fa;
+    --bg-card: #ffffff;
+    --bg-subtle: #f2f3f6;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 10px;
+    --shadow-card: 0 1px 2px rgba(27, 35, 51, .04), 0 6px 22px rgba(27, 35, 51, .07);
+    --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC',
+      'Helvetica Neue', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+    --num-feat: 'tnum' 1, 'lnum' 1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--font);
+    background: var(--bg-page);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  /* 顶部进度条 */
+  .progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0;
+    background: var(--color-primary); z-index: 50; transition: width .35s ease;
+  }
+
+  /* 幻灯片舞台 */
+  .deck { height: 100vh; width: 100vw; position: relative; }
+  .slide {
+    position: absolute; inset: 0;
+    display: none;
+    flex-direction: column; justify-content: center;
+    padding: 8vh 9vw;
+    opacity: 0; transform: translateY(8px);
+    transition: opacity .35s ease, transform .35s ease;
+  }
+  .slide.is-active { display: flex; opacity: 1; transform: none; }
+
+  /* 通用排版 */
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600; letter-spacing: .06em;
+    color: var(--color-primary); text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .kicker::before { content: ''; width: 22px; height: 2px; background: var(--color-primary); border-radius: 2px; }
+  h1 { font-size: 46px; font-weight: 800; line-height: 1.18; letter-spacing: -.01em; }
+  h2 { font-size: 38px; font-weight: 800; line-height: 1.22; letter-spacing: -.01em; }
+  .lead { font-size: 21px; line-height: 1.65; color: var(--text-secondary); max-width: 60ch; }
+  .sub { font-size: 17px; color: var(--text-secondary); }
+  .hl { color: var(--color-primary); font-weight: 700; }
+  mark { background: var(--color-primary-bg); color: var(--color-primary-dark); font-weight: 700; padding: 1px 6px; border-radius: var(--radius-sm); }
+  .num { font-feature-settings: var(--num-feat); }
+
+  /* 要点列表 */
+  ul.points { list-style: none; margin-top: 30px; display: flex; flex-direction: column; gap: 16px; max-width: 70ch; }
+  ul.points li { position: relative; padding-left: 26px; font-size: 19px; line-height: 1.55; color: var(--text-primary); }
+  ul.points li::before {
+    content: ''; position: absolute; left: 0; top: 11px;
+    width: 7px; height: 7px; border-radius: 2px; background: var(--color-primary);
+  }
+  ul.points li .muted { color: var(--text-secondary); }
+
+  /* 卡片网格 */
+  .grid { display: grid; gap: 18px; margin-top: 32px; }
+  .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+    padding: 24px;
+  }
+  .card .idx { font-size: 13px; font-weight: 700; color: var(--color-primary); font-feature-settings: var(--num-feat); }
+  .card h3 { font-size: 19px; font-weight: 700; margin: 8px 0 8px; }
+  .card p { font-size: 15px; line-height: 1.6; color: var(--text-secondary); }
+
+  /* 步骤胶囊链 */
+  .chain { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+  .pill {
+    padding: 11px 18px; border-radius: var(--radius-md);
+    background: var(--bg-card); border: 1px solid var(--border);
+    font-size: 16px; font-weight: 600; white-space: nowrap; box-shadow: var(--shadow-card);
+  }
+  .pill.on { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+  .pill.group { background: var(--color-primary-bg); border-color: var(--color-primary); color: var(--color-primary-dark); }
+  .arrow { color: var(--text-placeholder); font-size: 18px; }
+  .chain-note { margin-top: 16px; font-size: 15px; color: var(--text-secondary); }
+
+  /* 节点速览 */
+  .nodes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 30px; }
+  .node {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 16px 18px; box-shadow: var(--shadow-card); position: relative;
+  }
+  .node .n { font-size: 12px; font-weight: 700; color: var(--text-placeholder); font-feature-settings: var(--num-feat); }
+  .node .t { font-size: 16px; font-weight: 600; margin-top: 4px; }
+  .node.key { border-color: var(--color-primary); background: var(--color-primary-bg); }
+  .node.key .t { color: var(--color-primary-dark); }
+  .node .star { position: absolute; top: 12px; right: 14px; color: var(--color-primary); font-size: 13px; font-weight: 700; }
+
+  /* 闭环 */
+  .loop { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 34px; }
+  .loop .step { padding: 12px 20px; border-radius: var(--radius-md); background: var(--bg-card); border: 1px solid var(--border); font-weight: 600; font-size: 17px; box-shadow: var(--shadow-card); }
+  .loop .back { margin-top: 18px; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--color-primary); font-weight: 600; }
+
+  /* 封面 */
+  .cover .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; }
+  .cover .mark { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, var(--color-primary), #7c99ea); box-shadow: 0 6px 16px rgba(78,117,227,.32); display: flex; align-items: center; justify-content: center; }
+  .cover .mark svg { width: 26px; height: 26px; }
+  .cover .bn { font-size: 19px; font-weight: 800; }
+  .cover .bs { font-size: 13px; color: var(--text-placeholder); }
+  .cover h1 { font-size: 58px; margin-bottom: 24px; }
+  .cover .tags { display: flex; gap: 10px; margin-top: 38px; flex-wrap: wrap; }
+  .tag { padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; background: var(--bg-subtle); color: var(--text-secondary); }
+  .tag.pri { background: var(--color-primary-bg); color: var(--color-primary); }
+
+  /* 大字陈述 */
+  .statement { font-size: 38px; font-weight: 700; line-height: 1.4; max-width: 26ch; letter-spacing: -.01em; }
+
+  /* 页脚 */
+  .foot { position: fixed; bottom: 26px; left: 9vw; right: 9vw; display: flex; align-items: center; justify-content: space-between; z-index: 40; }
+  .foot .fb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-placeholder); font-weight: 600; }
+  .foot .fb .dot { width: 8px; height: 8px; border-radius: 3px; background: var(--color-primary); }
+  .foot .pg { font-size: 13px; color: var(--text-placeholder); font-feature-settings: var(--num-feat); }
+  .hint { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%); font-size: 12px; color: var(--text-placeholder); z-index: 40; }
+
+  @media (max-width: 820px) {
+    .grid.cols-3, .nodes { grid-template-columns: repeat(2, 1fr); }
+    h1 { font-size: 34px; } h2 { font-size: 28px; } .cover h1 { font-size: 40px; }
+    .statement { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <div class="deck" id="deck">
+
+    <!-- 1 封面 -->
+    <section class="slide cover">
+      <div class="brand">
+        <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div>
+        <div><div class="bn">DeskFlow</div><div class="bs">设计 → 前端 一体化工作流</div></div>
+      </div>
+      <div class="kicker">AI 设计 × 开发</div>
+      <h1>打通「设计 → 前端开发」</h1>
+      <div class="lead">用 <span class="hl">Claude Design</span> + <span class="hl">Claude Code</span>，让设计与代码处在同一生态、可闭环往返。</div>
+      <div class="tags">
+        <span class="tag pri">配套实践</span>
+        <span class="tag">智能客服工单中台 Demo</span>
+        <span class="tag">Vue3 · Element Plus · Token 驱动</span>
+      </div>
+    </section>
+
+    <!-- 2 一句话定位 -->
+    <section class="slide">
+      <div class="kicker">这是什么</div>
+      <div class="statement">比起「AI 帮你画几张图」，它更像一条让 <mark>设计与代码同处一个生态</mark>、能<span class="hl">来回闭环</span>的工作流。</div>
+      <div class="sub" style="margin-top:34px">想真正出活，<b>前置认知</b> 和 <b>对的节点顺序</b>，一个都不能少。</div>
+    </section>
+
+    <!-- 3 产物即代码 -->
+    <section class="slide">
+      <div class="kicker">核心认知</div>
+      <h2>产物本质是<span class="hl">代码</span>，不是像素</h2>
+      <ul class="points">
+        <li>Claude Design 产出的是真实 <b>HTML / CSS / JS</b>，渲染在可交互画布上</li>
+        <li>设计稿天然能被工程直接拿去用，<mark>无损交接</mark>也就顺理成章</li>
+        <li>背后是视觉能力很强的模型，给 Figma / Canva 打配合，不抢它们的活</li>
+      </ul>
+    </section>
+
+    <!-- 4 Design System 先行 -->
+    <section class="slide">
+      <div class="kicker">地基</div>
+      <h2>先定系统，再画页面，最后写代码</h2>
+      <div class="chain">
+        <span class="pill on">Design System</span><span class="arrow">→</span>
+        <span class="pill">页面</span><span class="arrow">→</span>
+        <span class="pill">代码</span>
+      </div>
+      <ul class="points" style="margin-top:34px">
+        <li>系统 = 组件 / 色彩 / 字体 / 间距 / 模式约定 —— 流水线的<b>地基</b></li>
+        <li>不喂品牌，输出「能用但通用」，你会<b>全程跟默认审美较劲</b></li>
+        <li>顺序错了，成本 <mark>指数级</mark> 上升</li>
+      </ul>
+    </section>
+
+    <!-- 5 系统是读出来的 -->
+    <section class="slide">
+      <div class="kicker">一个反直觉点</div>
+      <h2>系统是「<span class="hl">读</span>」出来的，不是「编」出来的</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <div class="idx">路径 A</div>
+          <h3>读现有代码 / 设计</h3>
+          <p>把仓库、设计稿喂给它，自动提取出颜色·字体·间距·组件。最贴近官方推荐，输出最接近生产可用。</p>
+        </div>
+        <div class="card" style="border-color:var(--color-primary)">
+          <div class="idx">路径 B · 本 Demo</div>
+          <h3>从零 brief 生成</h3>
+          <p>先用结构化 brief 生成系统 + 页面 → 落地代码 → 之后把代码库 <b>回链</b> Claude Design，进入「读代码」的良性闭环。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 三条铁律 -->
+    <section class="slide">
+      <div class="kicker">来自踩坑实践</div>
+      <h2>三条建议</h2>
+      <div class="grid cols-3">
+        <div class="card"><div class="idx num">01</div><h3>别跳过 design system</h3><p>不先喂品牌，默认输出通用而平庸。</p></div>
+        <div class="card"><div class="idx num">02</div><h3>别写含糊 brief</h3><p>给足<b>具体引用和约束</b>；含糊了，交出来的只是「一个」，谈不上「你的」。</p></div>
+        <div class="card"><div class="idx num">03</div><h3>别在一个对话里又设计又写生产代码</h3><p>视觉探索归 Design，生产实现归 Code。</p></div>
+      </div>
+    </section>
+
+    <!-- 7 流程中的位置 -->
+    <section class="slide">
+      <div class="kicker">在传统流程中的位置</div>
+      <h2>它重塑了最贵的那一段</h2>
+      <div class="chain">
+        <span class="pill">需求 / PRD</span><span class="arrow">→</span>
+        <span class="pill group">交互 + 视觉 + 交付</span><span class="arrow">→</span>
+        <span class="pill group">前端开发</span><span class="arrow">→</span>
+        <span class="pill">上线 · 迭代</span>
+      </div>
+      <ul class="points" style="margin-top:34px">
+        <li><b>Claude Design</b> 把「交互 + 视觉 + 交付」三个割裂阶段<mark>合并压缩</mark></li>
+        <li><b>Claude Code</b> 接过 handoff bundle 做前端，拿到手的是真实模式，不是一张图</li>
+        <li>原本最贵、最易出错的「设计 → 交付 → 前端」交接，被显著缩短</li>
+      </ul>
+    </section>
+
+    <!-- 8 同一闭环 -->
+    <section class="slide">
+      <div class="kicker">最本质的改变</div>
+      <h2>设计与代码进入<span class="hl">同一闭环</span></h2>
+      <div class="loop">
+        <span class="step">prompt</span><span class="arrow">→</span>
+        <span class="step">design</span><span class="arrow">→</span>
+        <span class="step">handoff</span><span class="arrow">→</span>
+        <span class="step">code</span><span class="arrow">→</span>
+        <span class="step">feedback</span>
+      </div>
+      <div class="loop"><span class="back">↺ 下一轮：代码改动回流设计上下文</span></div>
+      <div class="sub" style="margin-top:28px">两者共享同一段对话脉络 —— 这一点，普通「AI 画图工具」给不了。</div>
+    </section>
+
+    <!-- 9 关键节点 -->
+    <section class="slide">
+      <div class="kicker">动手路线</div>
+      <h2>关键节点 <span class="num">0 – 7</span></h2>
+      <div class="nodes">
+        <div class="node"><div class="n num">0</div><div class="t">需求定稿 PRD</div></div>
+        <div class="node"><div class="n num">1</div><div class="t">参考与风格</div></div>
+        <div class="node key"><div class="n num">2</div><div class="t">建 Design System</div><span class="star">★</span></div>
+        <div class="node"><div class="n num">3</div><div class="t">生成页面稿</div></div>
+        <div class="node key"><div class="n num">4</div><div class="t">Handoff 交接</div><span class="star">★</span></div>
+        <div class="node"><div class="n num">5</div><div class="t">落地 token + 骨架</div></div>
+        <div class="node"><div class="n num">6</div><div class="t">逐页实现</div></div>
+        <div class="node"><div class="n num">7</div><div class="t">迭代回环 ↺</div></div>
+      </div>
+      <div class="chain-note">★ 为关键节点：系统定稿 与 handoff 交接，决定整条线的质量。</div>
+    </section>
+
+    <!-- 10 边界 -->
+    <section class="slide">
+      <div class="kicker">别误用</div>
+      <h2>它的边界</h2>
+      <ul class="points">
+        <li><b>不取代</b> PRD 与产品决策 —— 需求、场景、优先级仍由人来定</li>
+        <li><b>不取代</b> Figma / Canva 的精细像素打磨与多人协同</li>
+        <li><b>不直接产出</b> 生产级后端 —— 本流程聚焦「设计 → 前端 Demo」，数据走 Mock</li>
+      </ul>
+    </section>
+
+    <!-- 11 局限 -->
+    <section class="slide">
+      <div class="kicker">现状</div>
+      <h2>当前局限</h2>
+      <div class="grid cols-2">
+        <div class="card"><h3>仍是 research preview</h3><p>能力与稳定性持续变化，特性可能随版本调整。</p></div>
+        <div class="card" style="border-color:var(--warning)"><h3>token 密集 · 成本</h3><p>一次完整会话能吃掉不少额度，用量节奏得规划好，别一口气烧空。</p></div>
+        <div class="card"><h3>面向视觉与前端</h3><p>不碰生产级后端；<b>你给的输入有多好，天花板就有多高</b>。</p></div>
+        <div class="card"><h3>流程纪律要求高</h3><p>「先系统后页面」「设计与编码分离」必须遵守，否则返工。</p></div>
+      </div>
+    </section>
+
+    <!-- 12 未来 -->
+    <section class="slide">
+      <div class="kicker">展望</div>
+      <h2>未来会怎样</h2>
+      <ul class="points">
+        <li><b>工具链整合更顺</b> —— handoff 不止于 Claude Code，接入更多设计 / 研发 / 协作工具</li>
+        <li><b>闭环更紧</b> —— 双向同步成熟后，「设计 / 开发」的传统分界进一步模糊</li>
+        <li><b>协作会变</b> —— 人更多管<mark>判断、意图和品味</mark>，AI 管生成、把一致性做到位</li>
+      </ul>
+    </section>
+
+    <!-- 13 务实结论 -->
+    <section class="slide">
+      <div class="kicker">怎么用才务实</div>
+      <div class="statement">把它当成 <mark>「高质量 Demo 的加速器」</mark>，<br>别指望「全自动生产线」。</div>
+      <div class="chain" style="margin-top:36px">
+        <span class="pill on">清晰的 PRD</span>
+        <span class="pill on">扎实的 design system</span>
+        <span class="pill on">精准的 brief 与验收</span>
+      </div>
+      <div class="chain-note">精力放在这三处，其余交给工具，就能在可控成本里稳定做出像样的东西。</div>
+    </section>
+
+    <!-- 14 收尾 -->
+    <section class="slide">
+      <div class="kicker">落地成果</div>
+      <h2>DeskFlow · 智能客服工单中台</h2>
+      <ul class="points">
+        <li><b>Token 驱动</b>：改一处 <code>tokens.scss</code> 全局生效（间距 / 圆角 / 配色一键换风）</li>
+        <li><b>暗色一键切换</b>、Element Plus 按 Pro 范式二次封装（ProTable / ProForm）</li>
+        <li>已部署 <b>GitHub Pages</b>，深链 / 刷新可用</li>
+      </ul>
+      <div class="tags" style="margin-top:36px">
+        <span class="tag pri">谢谢观看</span>
+        <span class="tag">leiniaozl229.github.io/DeskFlow</span>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="foot">
+    <div class="fb"><span class="dot"></span>设计 → 前端 工作流 · 讲解</div>
+    <div class="pg"><span id="cur">1</span> / <span id="total">14</span></div>
+  </div>
+  <div class="hint">← → / 空格 翻页 · F 全屏</div>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const progress = document.getElementById('progress');
+  const cur = document.getElementById('cur');
+  const total = document.getElementById('total');
+  let i = 0;
+  total.textContent = slides.length;
+
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, idx) => s.classList.toggle('is-active', idx === i));
+    progress.style.width = ((i + 1) / slides.length * 100) + '%';
+    cur.textContent = i + 1;
+    location.hash = i + 1;
+  }
+  function next() { show(i + 1); }
+  function prev() { show(i - 1); }
+
+  document.addEventListener('keydown', (e) => {
+    if (['ArrowRight', ' ', 'PageDown', 'ArrowDown'].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'PageUp', 'ArrowUp'].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key.toLowerCase() === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  });
+  // 点击右半屏下一页、左半屏上一页
+  document.getElementById('deck').addEventListener('click', (e) => {
+    (e.clientX > window.innerWidth / 2) ? next() : prev();
+  });
+
+  const start = parseInt(location.hash.replace('#', '')) || 1;
+  show(start - 1);
+</script>
+</body>
+</html>
